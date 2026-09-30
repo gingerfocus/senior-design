@@ -1,0 +1,155 @@
+{
+  "status": "unvalidated_engineering_seeds_not_HFSS_results",
+  "units": {
+    "length": "mm",
+    "frequency": "GHz",
+    "capacitance": "pF",
+    "resistance": "ohm",
+    "inductance": "nH"
+  },
+  "stackup": {
+    "material": "RO4350B",
+    "h_mm": 0.508,
+    "copper_t_mm": 0.035,
+    "er_design": 3.66,
+    "loss_tangent_seed": 0.0037,
+    "feed_width_mm": 1.1
+  },
+  "actuator": {
+    "coarse": "input_and_output_SP4T_select_complete_coupon",
+    "banks": 4,
+    "address_bits": 2,
+    "fine": "external_amplified_DAC_varactor_reverse_bias",
+    "enable": "external_gate_or_mute_not_assumed_switch_pin",
+    "requires_measured_frequency_DAC_lookup": true
+  },
+  "diode_effective_sweeps": {
+    "C_pF": [
+      0.2,
+      0.3,
+      0.45,
+      0.65,
+      0.85
+    ],
+    "series_R_ohm": [
+      0.5,
+      1,
+      2,
+      4
+    ],
+    "series_L_nH": [
+      0.05,
+      0.15,
+      0.3
+    ],
+    "pad_parallel_C_pF": [
+      0,
+      0.03,
+      0.08
+    ],
+    "bias_R_ohm_seed": 100000,
+    "note": "Effective anti-series pair C approximately half each junction C; sensitivity parameters are assumptions, not a part specification."
+  },
+  "candidates": {
+    "A": {
+      "name": "capacitively_terminated_shunt_stub",
+      "board_mm": [
+        32,
+        34
+      ],
+      "feed_length_mm": 32,
+      "attachment_x_mm": 16,
+      "trace_width_mm": 0.35,
+      "ground_via_diameter_mm": 0.3,
+      "ground_pad_diameter_mm": 0.8,
+      "device_gap_mm": 0.25
+    },
+    "B": {
+      "name": "side_coupled_split_ring",
+      "board_mm": [
+        36,
+        26
+      ],
+      "feed_length_mm": 36,
+      "ring_center_x_mm": 18,
+      "ring_trace_width_mm": 0.35,
+      "coupling_edge_gap_mm": 0.2,
+      "split_gap_mm": 0.25
+    },
+    "C": {
+      "name": "transverse_dumbbell_DGS",
+      "board_mm": [
+        40,
+        30
+      ],
+      "feed_length_mm": 40,
+      "slot_center_x_mm": 20,
+      "slit_width_x_mm": 0.3,
+      "bank0_square_side_mm": 5,
+      "bank0_square_edge_separation_y_mm": 2,
+      "note": "Slots removed from bottom ground; exact coordinate recipe in docs."
+    }
+  },
+  "banks": [
+    {
+      "bank": 0,
+      "target_center_min_GHz": 2,
+      "target_center_max_GHz": 3,
+      "A_stub_length_mm": 12.27,
+      "A_effective_C_low_endpoint_pF_ideal": 0.81,
+      "A_effective_C_high_endpoint_pF_ideal": 0.2,
+      "B_ring_outer_side_mm_seed": 8,
+      "C_geometric_scale_seed": 1,
+      "C_square_side_mm_seed": 5,
+      "C_square_edge_separation_mm_seed": 2
+    },
+    {
+      "bank": 1,
+      "target_center_min_GHz": 2.9,
+      "target_center_max_GHz": 4.4,
+      "A_stub_length_mm": 7.46,
+      "A_effective_C_low_endpoint_pF_ideal": 0.68,
+      "A_effective_C_high_endpoint_pF_ideal": 0.2,
+      "B_ring_outer_side_mm_seed": 5.5,
+      "C_geometric_scale_seed": 0.69,
+      "C_square_side_mm_seed": 3.4499999999999997,
+      "C_square_edge_separation_mm_seed": 1.38
+    },
+    {
+      "bank": 2,
+      "target_center_min_GHz": 4.2,
+      "target_center_max_GHz": 6.2,
+      "A_stub_length_mm": 4.58,
+      "A_effective_C_low_endpoint_pF_ideal": 0.554,
+      "A_effective_C_high_endpoint_pF_ideal": 0.2,
+      "B_ring_outer_side_mm_seed": 4,
+      "C_geometric_scale_seed": 0.48,
+      "C_square_side_mm_seed": 2.4,
+      "C_square_edge_separation_mm_seed": 0.96
+    },
+    {
+      "bank": 3,
+      "target_center_min_GHz": 6,
+      "target_center_max_GHz": 8,
+      "A_stub_length_mm": 3.09,
+      "A_effective_C_low_endpoint_pF_ideal": 0.407,
+      "A_effective_C_high_endpoint_pF_ideal": 0.2,
+      "B_ring_outer_side_mm_seed": 3,
+      "C_geometric_scale_seed": 0.35,
+      "C_square_side_mm_seed": 1.75,
+      "C_square_edge_separation_mm_seed": 0.7
+    }
+  ],
+  "control_input": {
+    "policy": "externally_detected_RF_blocker",
+    "source": "antenna_connected_RF_receiver_or_detector_front_end_unspecified",
+    "event_fields": [
+      "frequency_GHz",
+      "calibrated_power_dBm",
+      "local_timestamp_ms"
+    ],
+    "requires_configured_blocker_threshold": true,
+    "MAX30102_role": "independent_optical_telemetry",
+    "switched_bands_with_fine_tuning_accepted": true
+  }
+}

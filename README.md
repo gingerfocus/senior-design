@@ -6,6 +6,7 @@ Research and starting designs for a commanded notch center in the 2–8 GHz band
 - [Prior literature](docs/literature-review.md)
 - [Three HFSS candidate configurations](docs/hfss-configurations.md)
 - [Project assumptions and validation plan](docs/project-plan.md)
+- [One-year design budget and component quantities](docs/annual-budget.md)
 - [Blocker detection and control integration](docs/blocker-control.md)
 - [Firmware setup, wiring, commands, and calibration](firmware/README.md)
 - [Completed software checks](docs/software-validation.md)

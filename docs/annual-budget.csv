@@ -1,0 +1,26 @@
+category,item,annual_installed_or_used_quantity,purchase_quantity,unit_cost_usd,extended_cost_usd,price_basis,quantity_notes,source_url
+Varactors,MA46H120,384,200,6.40,1280.00,Listed 200-piece tier; minimum/multiple 200,Mixed stock; installed quantity of 384 applies to all varactor families combined,https://www.mouser.com/en/ProductDetail/MACOM/MA46H120?qs=3Wmz%2FrCSAaGqNWW5H0yX0w%3D%3D
+Varactors,MA46H201-1056,,250,35.00,8750.00,Allowance based on listed 100-piece tier of 34.86; minimum/multiple 50,Obtain quote for 250 pieces; package/model must be validated,https://www.mouser.com/ProductDetail/MACOM/MA46H201-1056?qs=zQS7eqYV0KQIumOwT2zQRg%3D%3D
+Varactors,MA46H070-1056,,50,32.51,1625.50,Listed 50-piece tier,Alternative-family experiments; not interchangeable spare,https://www.mouser.com/en/ProductDetail/MACOM/MA46H070-1056?qs=zQS7eqYV0KQ%2FZ8WEVK3vxQ%3D%3D
+Other semiconductors/passives,MADP-000907-14020P,Experimental,100,6.13,613.00,Listed single-piece price; conservative for 100,PIN experiment stock; not installed on every coupon,https://www.digikey.com/en/products/detail/macom-technology-solutions/MADP-000907-14020P/12639708
+Other semiconductors/passives,High-Q/C0G RF capacitors,Up to 384 plus tuning trials,600,1.00,600.00,Engineering allowance,Mixed values; finalize models for DC blocking/compensation,
+Other semiconductors/passives,Bias/reference resistors,384 plus control circuits,1000,0.05,50.00,Engineering allowance,100 kilohm to 1 megohm and control-network assortments,
+Other semiconductors/passives,Coilcraft C403 kit,Experimental,1,120.00,120.00,Listed kit price,54 values x 20; most kit parts remain inventory,https://www.coilcraft.com/en-us/products/rf/ceramic-core-chip-inductors/0402-%281005%29/0402hp/0402hp-1n0/
+RF fabrication,Four-coupon RO4350B fabrication batch,24,24,250.00,6000.00,Engineering allowance; exact panel quote required,One batch per design release; populate two complete sets; extra bare boards allowed,https://jlcpcb.com/pcb-fabrication/high-frequency-pcb
+RF connectors,Thin-board-compatible SMA launch,384,480,8.00,3840.00,Engineering allowance using Molex price benchmark,25 percent reserve; verify actual substrate and launch footprint,https://www.mouser.co.za/ProductDetail/Molex/73251-1150?qs=wUVoC1r15A9suyHDcEhR4Q%3D%3D
+Reusable switching/control,EK42542-03 SP4T evaluation board,2,2,617.92,1235.84,Listed single-board price; available to order,One input/output selector pair reused across coupon sets,https://www.digikey.com/en/products/detail/psemi/EK42542-03/22251049
+Reusable switching/control,ESP32 development board,4,4,20.00,80.00,Engineering allowance,Four reusable control sets including spares,
+Reusable switching/control,Adafruit MCP4725 breakout,8,8,4.95,39.60,Listed single-board price,Two DAC boards per control set; second bias channel is experimental,https://www.adafruit.com/product/935
+Reusable switching/control,OPA197 amplifier,8,8,5.00,40.00,Engineering allowance; exact SKU quote required,Two amplifiers per control set; voltage limits selected per varactor,https://www.ti.com/product/OPA197/part-details/OPA197IDR
+Reusable switching/control,Bias power module,4,4,25.00,100.00,Engineering allowance,Filtered bias power and part-specific voltage clamp,
+Reusable switching/control,Control PCB/harness set,4,4,50.00,200.00,Engineering allowance,Decoupling; logic drivers; headers; harness; bias clamps,
+Reusable switching/control,MAX30102 module,4,4,20.00,80.00,Engineering allowance based on 19 dollar module benchmark,Reusable optical telemetry; verify connector/power/firmware compatibility,https://store.rakwireless.com/products/wisblock-heart-rate-sensor-rak12012
+RF interconnect/fixtures,RF cable suitable through 8 GHz,12,12,50.00,600.00,Engineering allowance,Eight branch cables plus source/output and spare interconnects,
+RF interconnect/fixtures,Adapters/terminations/DC-block/fixture allowance,1,1,500.00,500.00,Engineering allowance,Routine fixture accessories; excludes precision VNA calibration kit,
+Consumables,Assembly and rework consumables,1,1,600.00,600.00,Engineering allowance,Solder; flux; cleaning; tips; storage; labels,
+Shipping,Consolidated monthly shipments,12,12,50.00,600.00,Engineering allowance,One consolidated shipping allowance per month,
+Summary,Subtotal,,,,26953.94,Sum of line items,,
+Summary,Sales-tax allowance,,,,2240.08,8.5 percent of subtotal excluding shipping; illustrative rate,,
+Summary,Contingency,,,,4379.10,15 percent of subtotal plus tax,,
+Summary,Annual total,,,,33573.12,Excludes labor; major instruments; autonomous blocker receiver,,
+Summary,Recommended funding request,,,,35000.00,Rounded baseline funding envelope,,

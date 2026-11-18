@@ -2,3 +2,15 @@
 __pycache__/
 *.pyc
 firmware/.pio/
+
+# Ansys HFSS / Electronics Desktop (AEDT) simulation artifacts & locks
+*.aedtresults/
+*.asol
+*.aedt.lock
+*.lock
+*.auto
+*.pjt
+*.dcm
+*.bck
+*.log
+

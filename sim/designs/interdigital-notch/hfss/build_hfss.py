@@ -1,4 +1,5 @@
-"""Ansys HFSS (AEDT) Native Construction Script: Design 1 — Interdigital Notch Filter with Radial-Stub DC Bias (59-mil FR408)
+# -*- coding: utf-8 -*-
+"""Ansys HFSS (AEDT) Native Construction Script: Design 1 -- Interdigital Notch Filter with Radial-Stub DC Bias (59-mil FR408)
 
 Generated directly from sim/export_hfss.py (exact openEMS geometry).
 How to run:

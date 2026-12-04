@@ -1,4 +1,5 @@
-"""Ansys HFSS (AEDT) Native Construction Script: Design 2 — 3-Stage Single-Sided Double-Split SRR with Butterfly Bias Choke (59-mil FR408)
+# -*- coding: utf-8 -*-
+"""Ansys HFSS (AEDT) Native Construction Script: Design 2 -- 3-Stage Single-Sided Double-Split SRR with Butterfly Bias Choke (59-mil FR408)
 
 Generated directly from sim/export_hfss.py (exact openEMS geometry).
 How to run:

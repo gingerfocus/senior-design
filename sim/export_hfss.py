@@ -209,6 +209,7 @@ def _format_aedt_script(
         island_data.append((f"TopCopper_{idx:02d}", ext, holes))
 
     lines: list[str] = []
+    lines.append("# -*- coding: utf-8 -*-")
     lines.append('"""Ansys HFSS (AEDT) Native Construction Script: %s' % title)
     lines.append("")
     lines.append("Generated directly from sim/export_hfss.py (exact openEMS geometry).")
@@ -683,7 +684,7 @@ def export_interdigital_notch() -> dict:
     _write_dxf(dxf_path, board_bounds_mm, copper_islands, vias_mm, lumped_sheets_mm, ports_3d_mm)
     script_text = _format_aedt_script(
         design_name="Interdigital_Notch_FR408",
-        title="Design 1 — Interdigital Notch Filter with Radial-Stub DC Bias (59-mil FR408)",
+        title="Design 1 -- Interdigital Notch Filter with Radial-Stub DC Bias (59-mil FR408)",
         board_bounds_mm=board_bounds_mm,
         copper_islands=copper_islands,
         vias_mm=vias_mm,
@@ -1010,7 +1011,7 @@ def export_split_ring_resonator() -> dict:
     _write_dxf(dxf_path, board_bounds_mm, copper_islands, vias_mm, lumped_sheets_mm, ports_3d_mm)
     script_text = _format_aedt_script(
         design_name="SRR_3Stage_FR408",
-        title="Design 2 — 3-Stage Single-Sided Double-Split SRR with Butterfly Bias Choke (59-mil FR408)",
+        title="Design 2 -- 3-Stage Single-Sided Double-Split SRR with Butterfly Bias Choke (59-mil FR408)",
         board_bounds_mm=board_bounds_mm,
         copper_islands=copper_islands,
         vias_mm=vias_mm,

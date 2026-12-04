@@ -290,11 +290,13 @@ oAnalysis.InsertFrequencySweep("Setup1", [
 oOpti.InsertSetup("OptiParametric", [
     "NAME:ParametricSetup1",
     "IsEnabled:=", True,
-    ["NAME:ProdOptiSetupDataV2", "SaveFields:=", False, "CopyMesh:=", False, "SolveWithCopiedMeshOnly:=", True],
+    ["NAME:ProdOptiSetupDataV2", "SaveFields:=", False, "CopyMesh:=", True, "SolveWithCopiedMeshOnly:=", False],
+    ["NAME:StartingPoint"],
+    "Sim. Setups:=", ["Setup1"],
     ["NAME:Sweeps", [
         "NAME:SweepDefinition",
         "Variable:=", "V_bias",
-        "Data:=", "0.0, 2.5, 5.0, 6.5, 8.5, 12.0, 15.0",
+        "Data:=", "0.0 2.5 5.0 6.5 8.5 12.0 15.0",
         "OffsetF1:=", False,
         "Synchronize:=", 0
     ]],

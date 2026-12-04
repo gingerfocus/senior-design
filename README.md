@@ -4,7 +4,9 @@ Research and starting designs for a commanded notch center in the 2–8 GHz band
 
 - [Standalone research and design report](REPORT.md)
 - [Prior literature](docs/literature-review.md)
+- [Microstrip textbook, chapters 1–6 quiz, and chapter 6 notch circuit diagrams](docs/textbook-study/README.md)
 - [Three HFSS candidate configurations](docs/hfss-configurations.md)
+- [DC bias network and crosstalk mitigation plan](docs/dc-bias-crosstalk-plan.md)
 - [Project assumptions and validation plan](docs/project-plan.md)
 - [One-year design budget and component quantities](docs/annual-budget.md)
 - [Blocker detection and control integration](docs/blocker-control.md)

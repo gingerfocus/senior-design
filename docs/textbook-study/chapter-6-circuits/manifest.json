@@ -1,0 +1,133 @@
+{
+  "source": "papers/Microstrip Filters for RF-Microwave Applications.pdf",
+  "sha256": "a290323c4f7a3a92f02d74d13e947db63723f98b742b5cec2ace7f147404049c",
+  "render_dpi": 216,
+  "figures": [
+    {
+      "file": "fig-6-05.png",
+      "figure": "6.5(a,b)",
+      "printed_page": 170,
+      "pdf_page": 182,
+      "crop_points": [
+        40,
+        49,
+        358,
+        373
+      ],
+      "title": "Electric and magnetic coupling to half-wave resonators",
+      "role": "signal-path"
+    },
+    {
+      "file": "fig-6-07.png",
+      "figure": "6.7(a,b)",
+      "printed_page": 171,
+      "pdf_page": 183,
+      "crop_points": [
+        68,
+        325,
+        347,
+        558
+      ],
+      "title": "Shunt series-LC and series parallel-LC notch equivalent circuits",
+      "role": "equivalent-circuit"
+    },
+    {
+      "file": "fig-6-08.png",
+      "figure": "6.8",
+      "printed_page": 174,
+      "pdf_page": 186,
+      "crop_points": [
+        40,
+        429,
+        356,
+        568
+      ],
+      "title": "Five L-shaped coupled resonators",
+      "role": "signal-path"
+    },
+    {
+      "file": "fig-6-10a.png",
+      "figure": "6.10(a)",
+      "printed_page": 176,
+      "pdf_page": 188,
+      "crop_points": [
+        74,
+        49,
+        329,
+        224
+      ],
+      "title": "Photograph of the fabricated L-resonator filter",
+      "role": "photograph"
+    },
+    {
+      "file": "fig-6-11a.png",
+      "figure": "6.11(a)",
+      "printed_page": 177,
+      "pdf_page": 189,
+      "crop_points": [
+        64,
+        48,
+        343,
+        124
+      ],
+      "title": "Quarter-wave open stubs separated by quarter-wave unit elements",
+      "role": "signal-path"
+    },
+    {
+      "file": "fig-6-12.png",
+      "figure": "6.12(a\u2013d)",
+      "printed_page": 179,
+      "pdf_page": 191,
+      "crop_points": [
+        42,
+        48,
+        362,
+        458
+      ],
+      "title": "Lowpass-to-bandstop transformation and Kuroda intermediate networks",
+      "role": "synthesis"
+    },
+    {
+      "file": "fig-6-13a.png",
+      "figure": "6.13(a)",
+      "printed_page": 183,
+      "pdf_page": 195,
+      "crop_points": [
+        81,
+        48,
+        331,
+        257
+      ],
+      "title": "Wide-band three-stub microstrip bandstop layout",
+      "role": "signal-path"
+    },
+    {
+      "file": "fig-6-14a.png",
+      "figure": "6.14(a)",
+      "printed_page": 187,
+      "pdf_page": 199,
+      "crop_points": [
+        81,
+        48,
+        331,
+        239
+      ],
+      "title": "Optimum three-stub microstrip bandstop layout",
+      "role": "signal-path"
+    },
+    {
+      "file": "fig-6-15a.png",
+      "figure": "6.15(a)",
+      "printed_page": 189,
+      "pdf_page": 201,
+      "crop_points": [
+        76,
+        49,
+        335,
+        321
+      ],
+      "title": "Radial-stub bias T: RF rejection in the DC bias branch",
+      "role": "bias-feed"
+    }
+  ]
+}

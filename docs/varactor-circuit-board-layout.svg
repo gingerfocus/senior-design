@@ -1,0 +1,316 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -10 74 62" width="100%" height="100%" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+  <defs>
+    <!-- PCB Material Colors -->
+    <linearGradient id="copper" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="cone-copper" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="smd-cap" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="20%" stop-color="#cbd5e1"/>
+      <stop offset="20.1%" stop-color="#b48356"/>
+      <stop offset="79.9%" stop-color="#b48356"/>
+      <stop offset="80%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <linearGradient id="smd-res" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="20%" stop-color="#cbd5e1"/>
+      <stop offset="20.1%" stop-color="#1e293b"/>
+      <stop offset="79.9%" stop-color="#1e293b"/>
+      <stop offset="80%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <linearGradient id="smd-diode" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="18%" stop-color="#cbd5e1"/>
+      <stop offset="18.1%" stop-color="#0f172a"/>
+      <stop offset="68%" stop-color="#0f172a"/>
+      <stop offset="68.1%" stop-color="#f8fafc"/>
+      <stop offset="81.9%" stop-color="#f8fafc"/>
+      <stop offset="82%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+
+    <!-- Ground Hatch Pattern -->
+    <pattern id="gnd-grid" width="1.2" height="1.2" patternUnits="userSpaceOnUse">
+      <rect width="1.2" height="1.2" fill="#1e293b"/>
+      <circle cx="0.6" cy="0.6" r="0.18" fill="#334155"/>
+    </pattern>
+
+    <!-- Ground Via Reusable Element -->
+    <g id="via">
+      <circle cx="0" cy="0" r="0.55" fill="#f59e0b" stroke="#d97706" stroke-width="0.08"/>
+      <circle cx="0" cy="0" r="0.28" fill="#090d16"/>
+    </g>
+    <!-- Dense Stitching Via -->
+    <g id="svia">
+      <circle cx="0" cy="0" r="0.45" fill="#94a3b8"/>
+      <circle cx="0" cy="0" r="0.22" fill="#0f172a"/>
+    </g>
+
+    <!-- Dimension Arrow Marker -->
+    <marker id="dim-arrow" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+      <polygon points="0,2 8,4 0,6" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <!-- ========================================================================= -->
+  <!-- 1. BOARD SUBSTRATE & GROUND FLOOD                                         -->
+  <!-- ========================================================================= -->
+  <!-- Board Outline: 54 mm x 42 mm Rogers RO4350B (h = 0.508 mm, er = 3.66) -->
+  <rect x="0" y="0" width="54" height="42" rx="1.5" fill="#0f172a" stroke="#334155" stroke-width="0.35"/>
+  <!-- Top Coplanar Ground Metallization -->
+  <rect x="0.6" y="0.6" width="52.8" height="40.8" rx="1.2" fill="url(#gnd-grid)"/>
+
+  <!-- Routing Channel Clearances (Isolation Moats in Ground Flood) -->
+  <!-- Clearance for 50-ohm RF Through Line -->
+  <rect x="0" y="30.6" width="54" height="4.4" fill="#0f172a"/>
+  <!-- Clearance for Resonator Stub & Varactor Tuning Section -->
+  <rect x="23.2" y="14.2" width="5.8" height="17.0" fill="#0f172a"/>
+  <!-- Clearance for High-Z Bias Lines and Radial Cones -->
+  <path d="M 27 21 L 43.5 21 L 43.5 3.5 L 6.5 3.5 L 6.5 10.5 L 24 10.5 L 24 16 L 27 16 Z" fill="#0f172a"/>
+
+  <!-- ========================================================================= -->
+  <!-- 2. RF 50-OHM THROUGH LINE (W50 = 1.10 mm)                                -->
+  <!-- ========================================================================= -->
+  <!-- Left Feed: Port 1 (X=0 to X=6.5) -->
+  <rect x="0" y="32.25" width="6.5" height="1.10" fill="url(#copper)"/>
+  <!-- Center Feed Section: (X=8.5 to X=43.5) -->
+  <rect x="8.5" y="32.25" width="35" height="1.10" fill="url(#copper)"/>
+  <!-- Right Feed: Port 2 (X=45.5 to X=54) -->
+  <rect x="45.5" y="32.25" width="8.5" height="1.10" fill="url(#copper)"/>
+
+  <!-- DC Blocking Capacitors on Through Line (0402 packages) -->
+  <!-- C_block1 (ATC 600S / 0402 10 pF) at X = 6.5 -->
+  <rect x="6.5" y="32.0" width="2.0" height="1.6" rx="0.2" fill="url(#smd-cap)" stroke="#475569" stroke-width="0.08"/>
+  <text x="7.5" y="31.3" font-size="0.9" font-weight="600" fill="#e2e8f0" text-anchor="middle">C_blk</text>
+
+  <!-- C_block2 (ATC 600S / 0402 10 pF) at X = 43.5 -->
+  <rect x="43.5" y="32.0" width="2.0" height="1.6" rx="0.2" fill="url(#smd-cap)" stroke="#475569" stroke-width="0.08"/>
+  <text x="44.5" y="31.3" font-size="0.9" font-weight="600" fill="#e2e8f0" text-anchor="middle">C_blk</text>
+
+  <!-- ========================================================================= -->
+  <!-- 3. RESONATOR STUB & ANTI-SERIES VARACTOR PAIR                            -->
+  <!-- ========================================================================= -->
+  <!-- Shunt Resonator Stub (Wr = 0.35 mm, Zr ≈ 91 Ω) -->
+  <rect x="25.82" y="24.2" width="0.36" height="8.05" fill="url(#copper)"/>
+
+  <!-- Varactor D1 Pad (Anode connection to Stub) -->
+  <rect x="25.2" y="23.2" width="1.6" height="1.0" fill="url(#copper)"/>
+  <!-- Diode D1 (SMD package: Anode at bottom y=23.2, Cathode at top y=21.6) -->
+  <rect x="25.1" y="21.6" width="1.8" height="1.6" rx="0.2" fill="url(#smd-diode)" stroke="#64748b" stroke-width="0.08"/>
+  <!-- Diode D1 Graphic Symbol -->
+  <polygon points="25.6,22.8 26.4,22.8 26.0,22.1" fill="#f43f5e"/>
+  <line x1="25.5" y1="22.1" x2="26.5" y2="22.1" stroke="#f43f5e" stroke-width="0.12"/>
+
+  <!-- Center Floating Cathode Pad (Receives +V_tune) -->
+  <rect x="25.0" y="20.3" width="2.0" height="1.3" fill="url(#copper)"/>
+  <circle cx="26.0" cy="20.95" r="0.25" fill="#38bdf8"/>
+
+  <!-- Diode D2 (SMD package: Cathode at bottom y=20.3, Anode at top y=18.7) -->
+  <rect x="25.1" y="18.7" width="1.8" height="1.6" rx="0.2" fill="url(#smd-diode)" stroke="#64748b" stroke-width="0.08"/>
+  <!-- Diode D2 Graphic Symbol (Cathode bottom, Anode top) -->
+  <polygon points="25.6,19.2 26.4,19.2 26.0,19.9" fill="#f43f5e"/>
+  <line x1="25.5" y1="19.9" x2="26.5" y2="19.9" stroke="#f43f5e" stroke-width="0.12"/>
+
+  <!-- Top Ground Pad for D2 Anode -->
+  <rect x="25.0" y="17.4" width="2.0" height="1.3" fill="url(#copper)"/>
+  <!-- Ground Vias through substrate to solid bottom ground -->
+  <use href="#via" x="25.5" y="18.05"/>
+  <use href="#via" x="26.5" y="18.05"/>
+
+  <!-- 100 kΩ Reference Resistor (R_ref): Anode D1 to Ground Flood -->
+  <rect x="23.4" y="23.4" width="1.5" height="0.9" rx="0.15" fill="url(#smd-res)" stroke="#64748b" stroke-width="0.06"/>
+  <use href="#via" x="23.0" y="23.85"/>
+  <text x="23.5" y="25.1" font-size="0.75" fill="#cbd5e1">R_ref</text>
+
+  <!-- ========================================================================= -->
+  <!-- 4. DC BIAS CHOKE NETWORK: CONES & MULTI-STAGE REJECTION                   -->
+  <!-- ========================================================================= -->
+  <!-- High-Z Inverter Line (λg/4 Transformer): from Center Cathode (27.0, 20.95) to Cone 1 -->
+  <!-- Microstrip trace: W = 0.35 mm (Z0 ≈ 91 Ω) -->
+  <path d="M 27.0 20.95 L 34.5 20.95 L 34.5 17.5" fill="none" stroke="url(#copper)" stroke-width="0.35"/>
+
+  <!-- ------------------------------------------------------------------------- -->
+  <!-- RADIAL CONE 1 (Broadband Virtual RF Short at Apex)                        -->
+  <!-- Apex at (34.5, 17.5), Flare Angle α = 60°, Radius r_o = 6.2 mm           -->
+  <!-- ------------------------------------------------------------------------- -->
+  <!-- Fan Wedge Polygon -->
+  <path d="M 34.5 17.5 L 37.6 12.13 A 6.2 6.2 0 0 1 40.7 17.5 Z" fill="url(#cone-copper)" stroke="#d97706" stroke-width="0.1"/>
+  <!-- Apex Dot Marker -->
+  <circle cx="34.5" cy="17.5" r="0.3" fill="#f8fafc"/>
+
+  <!-- Second λg/4 High-Z Connecting Line: from Cone 1 Apex (34.5, 17.5) to Cone 2 Apex -->
+  <line x1="34.5" y1="17.5" x2="34.5" y2="10.2" stroke="url(#copper)" stroke-width="0.35"/>
+
+  <!-- ------------------------------------------------------------------------- -->
+  <!-- RADIAL CONE 2 (Second Stage Radial Stub for >40 dB Total RF Rejection)    -->
+  <!-- Apex at (34.5, 10.2), Flare Angle α = 60°, Radius r_o = 6.2 mm           -->
+  <!-- ------------------------------------------------------------------------- -->
+  <path d="M 34.5 10.2 L 37.6 4.83 A 6.2 6.2 0 0 1 40.7 10.2 Z" fill="url(#cone-copper)" stroke="#d97706" stroke-width="0.1"/>
+  <circle cx="34.5" cy="10.2" r="0.3" fill="#f8fafc"/>
+
+  <!-- Line connecting from Cone 2 Apex toward DC Choke / Filtering Components -->
+  <path d="M 34.5 10.2 L 34.5 7.0 L 26.5 7.0" fill="none" stroke="url(#copper)" stroke-width="0.4"/>
+
+  <!-- ------------------------------------------------------------------------- -->
+  <!-- SMT CHOKES, RESISTORS & BYPASS LADDER                                     -->
+  <!-- ------------------------------------------------------------------------- -->
+  <!-- Stage 1 Choke: Microwave Broadband RF Choke (0402 / Conical Coil Pad) -->
+  <rect x="24.5" y="6.1" width="2.0" height="1.8" rx="0.2" fill="#022c22" stroke="#10b981" stroke-width="0.1"/>
+  <!-- Coil winding symbol -->
+  <path d="M 24.8 7.0 Q 25.1 6.3 25.4 7.0 T 26.0 7.0 T 26.6 7.0" fill="none" stroke="#34d399" stroke-width="0.18"/>
+  <text x="25.5" y="5.6" font-size="0.8" font-weight="700" fill="#34d399" text-anchor="middle">RF Choke</text>
+
+  <!-- Trace connecting Choke to R_bias -->
+  <line x1="24.5" y1="7.0" x2="22.2" y2="7.0" stroke="url(#copper)" stroke-width="0.4"/>
+
+  <!-- Stage 2: Series Damping Resistor R_bias (10 kΩ, 0402) -->
+  <rect x="20.2" y="6.2" width="2.0" height="1.6" rx="0.2" fill="url(#smd-res)" stroke="#64748b" stroke-width="0.08"/>
+  <text x="21.2" y="5.6" font-size="0.8" font-weight="700" fill="#cbd5e1" text-anchor="middle">R_bias (10k)</text>
+
+  <!-- Trace from R_bias to Shunt Decoupling Caps -->
+  <line x1="20.2" y1="7.0" x2="16.5" y2="7.0" stroke="url(#copper)" stroke-width="0.5"/>
+
+  <!-- Shunt Bypass Cap C1: 10 pF ATC 600S Microwave High-Q (0402) -->
+  <rect x="16.5" y="7.3" width="1.6" height="2.0" rx="0.2" fill="url(#smd-cap)" stroke="#64748b" stroke-width="0.08"/>
+  <!-- Ground connection via for C1 -->
+  <rect x="16.5" y="9.3" width="1.6" height="1.0" fill="url(#copper)"/>
+  <use href="#via" x="17.3" y="9.8"/>
+  <text x="15.8" y="8.5" font-size="0.75" fill="#93c5fd" text-anchor="end">10 pF</text>
+
+  <!-- Trace to C2 -->
+  <line x1="16.5" y1="7.0" x2="13.0" y2="7.0" stroke="url(#copper)" stroke-width="0.5"/>
+
+  <!-- Shunt Bypass Cap C2: 100 nF 0402 Ceramic Cap -->
+  <rect x="13.0" y="7.3" width="1.6" height="2.0" rx="0.2" fill="url(#smd-cap)" stroke="#64748b" stroke-width="0.08"/>
+  <!-- Ground connection via for C2 -->
+  <rect x="13.0" y="9.3" width="1.6" height="1.0" fill="url(#copper)"/>
+  <use href="#via" x="13.8" y="9.8"/>
+  <text x="12.3" y="8.5" font-size="0.75" fill="#93c5fd" text-anchor="end">100 nF</text>
+
+  <!-- DC Bias Input Terminal Pad (Port 3: +V_tune 0–24 V) -->
+  <line x1="13.0" y1="7.0" x2="9.0" y2="7.0" stroke="url(#copper)" stroke-width="0.6"/>
+  <rect x="7.0" y="5.8" width="2.0" height="2.4" rx="0.3" fill="url(#copper)" stroke="#b45309" stroke-width="0.1"/>
+  <circle cx="8.0" cy="7.0" r="0.65" fill="#090d16" stroke="#f59e0b" stroke-width="0.15"/>
+  <text x="8.0" y="4.8" font-size="1.0" font-weight="700" fill="#38bdf8" text-anchor="middle">+V_tune (Port 3)</text>
+
+  <!-- ========================================================================= -->
+  <!-- 5. VIA FENCE ARRAY (GROUND STITCHING: PITCH s ≤ 1.5 mm)                   -->
+  <!-- ========================================================================= -->
+  <!-- Top perimeter via row -->
+  <g>
+    <use href="#svia" x="2" y="2"/><use href="#svia" x="4" y="2"/><use href="#svia" x="6" y="2"/>
+    <use href="#svia" x="12" y="2"/><use href="#svia" x="14" y="2"/><use href="#svia" x="16" y="2"/>
+    <use href="#svia" x="18" y="2"/><use href="#svia" x="20" y="2"/><use href="#svia" x="22" y="2"/>
+    <use href="#svia" x="24" y="2"/><use href="#svia" x="26" y="2"/><use href="#svia" x="28" y="2"/>
+    <use href="#svia" x="30" y="2"/><use href="#svia" x="44" y="2"/><use href="#svia" x="46" y="2"/>
+    <use href="#svia" x="48" y="2"/><use href="#svia" x="50" y="2"/><use href="#svia" x="52" y="2"/>
+  </g>
+  <!-- Flanking 50-ohm line (Upper row) -->
+  <g>
+    <use href="#svia" x="2" y="29.5"/><use href="#svia" x="4" y="29.5"/><use href="#svia" x="6" y="29.5"/>
+    <use href="#svia" x="9" y="29.5"/><use href="#svia" x="11" y="29.5"/><use href="#svia" x="13" y="29.5"/>
+    <use href="#svia" x="15" y="29.5"/><use href="#svia" x="17" y="29.5"/><use href="#svia" x="19" y="29.5"/>
+    <use href="#svia" x="21" y="29.5"/>
+    <!-- Right side -->
+    <use href="#svia" x="31" y="29.5"/><use href="#svia" x="33" y="29.5"/><use href="#svia" x="35" y="29.5"/>
+    <use href="#svia" x="37" y="29.5"/><use href="#svia" x="39" y="29.5"/><use href="#svia" x="41" y="29.5"/>
+    <use href="#svia" x="47" y="29.5"/><use href="#svia" x="49" y="29.5"/><use href="#svia" x="51" y="29.5"/>
+  </g>
+  <!-- Flanking 50-ohm line (Lower row) -->
+  <g>
+    <use href="#svia" x="2" y="36.0"/><use href="#svia" x="4" y="36.0"/><use href="#svia" x="6" y="36.0"/>
+    <use href="#svia" x="8" y="36.0"/><use href="#svia" x="10" y="36.0"/><use href="#svia" x="12" y="36.0"/>
+    <use href="#svia" x="14" y="36.0"/><use href="#svia" x="16" y="36.0"/><use href="#svia" x="18" y="36.0"/>
+    <use href="#svia" x="20" y="36.0"/><use href="#svia" x="22" y="36.0"/><use href="#svia" x="24" y="36.0"/>
+    <use href="#svia" x="26" y="36.0"/><use href="#svia" x="28" y="36.0"/><use href="#svia" x="30" y="36.0"/>
+    <use href="#svia" x="32" y="36.0"/><use href="#svia" x="34" y="36.0"/><use href="#svia" x="36" y="36.0"/>
+    <use href="#svia" x="38" y="36.0"/><use href="#svia" x="40" y="36.0"/><use href="#svia" x="42" y="36.0"/>
+    <use href="#svia" x="44" y="36.0"/><use href="#svia" x="46" y="36.0"/><use href="#svia" x="48" y="36.0"/>
+    <use href="#svia" x="50" y="36.0"/><use href="#svia" x="52" y="36.0"/>
+  </g>
+  <!-- Bottom perimeter row -->
+  <g>
+    <use href="#svia" x="2" y="40.0"/><use href="#svia" x="5" y="40.0"/><use href="#svia" x="8" y="40.0"/>
+    <use href="#svia" x="11" y="40.0"/><use href="#svia" x="14" y="40.0"/><use href="#svia" x="17" y="40.0"/>
+    <use href="#svia" x="20" y="40.0"/><use href="#svia" x="23" y="40.0"/><use href="#svia" x="26" y="40.0"/>
+    <use href="#svia" x="29" y="40.0"/><use href="#svia" x="32" y="40.0"/><use href="#svia" x="35" y="40.0"/>
+    <use href="#svia" x="38" y="40.0"/><use href="#svia" x="41" y="40.0"/><use href="#svia" x="44" y="40.0"/>
+    <use href="#svia" x="47" y="40.0"/><use href="#svia" x="50" y="40.0"/><use href="#svia" x="52" y="40.0"/>
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- 6. BOARD ANNOTATIONS & CALLOUTS                                           -->
+  <!-- ========================================================================= -->
+  <!-- Port 1 Label (RF In) -->
+  <text x="1.5" y="34.8" font-size="1.2" font-weight="700" fill="#38bdf8">Port 1 (RF In)</text>
+  <text x="1.5" y="36.2" font-size="0.8" fill="#94a3b8">50 Ω Launch</text>
+
+  <!-- Port 2 Label (RF Out) -->
+  <text x="52.5" y="34.8" font-size="1.2" font-weight="700" fill="#38bdf8" text-anchor="end">Port 2 (RF Out)</text>
+  <text x="52.5" y="36.2" font-size="0.8" fill="#94a3b8" text-anchor="end">50 Ω Launch</text>
+
+  <!-- Through Line Callout -->
+  <text x="18" y="34.8" font-size="1.0" font-weight="600" fill="#e2e8f0">50 Ω Line (W50 = 1.10 mm)</text>
+
+  <!-- Resonator Stub Callout -->
+  <text x="21.5" y="28.0" font-size="0.85" font-weight="600" fill="#fbbf24" text-anchor="end">Stub (Wr=0.35)</text>
+  <line x1="22.0" y1="27.8" x2="25.6" y2="27.8" stroke="#f59e0b" stroke-width="0.08"/>
+
+  <!-- Varactor Diodes D1 & D2 Callouts -->
+  <text x="22.0" y="21.0" font-size="0.8" font-weight="700" fill="#f43f5e" text-anchor="end">D1 (Anti-series)</text>
+  <line x1="22.2" y1="20.8" x2="24.8" y2="21.8" stroke="#f43f5e" stroke-width="0.08"/>
+
+  <text x="22.0" y="19.0" font-size="0.8" font-weight="700" fill="#f43f5e" text-anchor="end">D2 (to GND)</text>
+  <line x1="22.2" y1="18.8" x2="24.8" y2="19.2" stroke="#f43f5e" stroke-width="0.08"/>
+
+  <text x="27.8" y="20.5" font-size="0.75" font-weight="600" fill="#38bdf8">Center Cathode (+Vb)</text>
+
+  <!-- Radial Cone Callouts -->
+  <!-- Cone 1 -->
+  <line x1="41.5" y1="15.0" x2="44.0" y2="15.0" stroke="#f59e0b" stroke-width="0.08"/>
+  <text x="44.5" y="14.8" font-size="0.9" font-weight="700" fill="#fde68a">Radial Cone 1</text>
+  <text x="44.5" y="15.9" font-size="0.75" fill="#cbd5e1">α = 60°, r_o ≈ λg/4</text>
+  <text x="44.5" y="16.9" font-size="0.7" fill="#38bdf8">Virtual Short at Apex</text>
+
+  <!-- Cone 2 -->
+  <line x1="41.5" y1="7.5" x2="44.0" y2="7.5" stroke="#f59e0b" stroke-width="0.08"/>
+  <text x="44.5" y="7.3" font-size="0.9" font-weight="700" fill="#fde68a">Radial Cone 2</text>
+  <text x="44.5" y="8.4" font-size="0.75" fill="#cbd5e1">Cascaded Choke</text>
+  <text x="44.5" y="9.4" font-size="0.7" fill="#4ade80">&gt;40 dB S31 Rejection</text>
+
+  <!-- λg/4 Transformer Callout -->
+  <text x="32.5" y="22.5" font-size="0.8" font-weight="600" fill="#e2e8f0" text-anchor="middle">λg/4 Inverter Line (91 Ω)</text>
+
+  <!-- Via Fence Callout -->
+  <text x="27.0" y="38.5" font-size="0.8" fill="#94a3b8" text-anchor="middle">Ground Via Stitching Fence (Pitch s ≤ 1.5 mm)</text>
+
+  <!-- Board Dimension Witness Lines -->
+  <!-- X Dimension: 54.0 mm -->
+  <g stroke="#64748b" stroke-width="0.1">
+    <line x1="0" y1="43.5" x2="0" y2="46.0"/>
+    <line x1="54" y1="43.5" x2="54" y2="46.0"/>
+    <line x1="0.5" y1="45.2" x2="53.5" y2="45.2" marker-start="url(#dim-arrow)" marker-end="url(#dim-arrow)"/>
+  </g>
+  <text x="27.0" y="47.5" font-size="1.2" font-weight="600" fill="#cbd5e1" text-anchor="middle">Board Width = 54.0 mm</text>
+
+  <!-- Y Dimension: 42.0 mm -->
+  <g stroke="#64748b" stroke-width="0.1">
+    <line x1="-1.5" y1="0" x2="-4.0" y2="0"/>
+    <line x1="-1.5" y1="42" x2="-4.0" y2="42"/>
+    <line x1="-3.0" y1="0.5" x2="-3.0" y2="41.5" marker-start="url(#dim-arrow)" marker-end="url(#dim-arrow)"/>
+  </g>
+  <text x="-4.2" y="21.0" font-size="1.2" font-weight="600" fill="#cbd5e1" text-anchor="middle" transform="rotate(-90 -4.2 21.0)">Board Height = 42.0 mm</text>
+
+  <!-- Top Title Banner inside SVG -->
+  <text x="0" y="-4.5" font-size="1.8" font-weight="700" fill="#f8fafc">Planar Microstrip Circuit Board Layout</text>
+  <text x="0" y="-2.2" font-size="1.1" fill="#94a3b8">Varactor Bias Network with Dual Radial Cones and RF Chokes (Top View, Scale mm)</text>
+</svg>

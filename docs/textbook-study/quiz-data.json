@@ -1,0 +1,470 @@
+[
+  {
+    "id": 1,
+    "chapter": 1,
+    "prompt": "Which function best describes an RF/microwave filter?",
+    "answer": "B. Select, reject, separate, or combine signals according to frequency.",
+    "reference": "§1, p. 1",
+    "options": [
+      "Generate a new carrier frequency",
+      "Select, reject, separate, or combine signals according to frequency",
+      "Measure substrate thickness",
+      "Guarantee impedance matching at every frequency"
+    ],
+    "criteria": null,
+    "correct": 1
+  },
+  {
+    "id": 2,
+    "chapter": 1,
+    "prompt": "Using the frequency ranges in this edition, which range is called millimeter waves?",
+    "answer": "C. 30–300 GHz, corresponding approximately to free-space wavelengths of 10–1 mm.",
+    "reference": "§1, p. 1",
+    "options": [
+      "300 kHz–3 MHz",
+      "300 MHz–3 GHz",
+      "30–300 GHz",
+      "300 GHz–3 THz"
+    ],
+    "criteria": null,
+    "correct": 2
+  },
+  {
+    "id": 3,
+    "chapter": 1,
+    "prompt": "At 6 GHz, calculate the free-space wavelength. Explain why it is insufficient by itself to size a microstrip resonator.",
+    "answer": "λ₀ = c/f = 50 mm. A microstrip guided wavelength depends on its effective dielectric constant, which reflects the substrate, air, and geometry; λg ≈ λ₀/√εeff.",
+    "reference": "§1, pp. 1–2; §4.1.5, p. 80",
+    "options": null,
+    "criteria": [
+      "Correct free-space wavelength with units",
+      "Distinguishes guided wavelength and identifies effective permittivity"
+    ]
+  },
+  {
+    "id": 4,
+    "chapter": 1,
+    "prompt": "Name two practical filter-design constraints besides the desired center frequency. Why can the same network theory be useful for microstrip, coaxial, and waveguide realizations?",
+    "answer": "Examples include size, insertion loss, selectivity, cost, weight, power handling, and fabrication constraints. Different physical implementations can realize the same circuit topology and response, so common network and synthesis methods remain useful.",
+    "reference": "§1, pp. 1–3",
+    "options": null,
+    "criteria": [
+      "Names two relevant constraints",
+      "Explains shared network topology despite different physical realizations"
+    ]
+  },
+  {
+    "id": 5,
+    "chapter": 2,
+    "prompt": "For S₂₁ = b₂/a₁, what condition applies at port 2?",
+    "answer": "A. a₂ = 0: port 2 is terminated in its reference impedance, so no wave is incident from that termination.",
+    "reference": "§2.2, pp. 8–9, Eq. (2.6)",
+    "options": [
+      "Matched termination, a₂ = 0",
+      "Open circuit, I₂ = 0",
+      "Short circuit, V₂ = 0",
+      "Port 2 has zero transmitted wave, b₂ = 0"
+    ],
+    "criteria": null,
+    "correct": 0
+  },
+  {
+    "id": 6,
+    "chapter": 2,
+    "prompt": "An ideal passive lossless two-port notch has |S₂₁| → 0 at its notch center. What happens to |S₁₁| with port 2 matched?",
+    "answer": "D. |S₁₁| → 1 because |S₁₁|² + |S₂₁|² = 1. Rejection can be produced by reflection.",
+    "reference": "§2.2, p. 10, Eq. (2.16)",
+    "options": [
+      "It necessarily tends to zero",
+      "It must be 0.5",
+      "All input power is dissipated in the substrate",
+      "It tends to one"
+    ],
+    "criteria": null,
+    "correct": 3
+  },
+  {
+    "id": 7,
+    "chapter": 2,
+    "prompt": "At one frequency, |S₂₁| = 0.01 and |S₁₁| = 0.20. Calculate insertion loss, positive return loss, reflected power fraction, and VSWR. Is the device lossless under these conditions?",
+    "answer": "IL = −20 log₁₀(0.01) = 40 dB; positive RL = −20 log₁₀(0.20) = 13.98 dB; reflected power = 0.20² = 4%; VSWR = 1.20/0.80 = 1.50. It is not lossless: 0.0001 + 0.04 = 0.0401, below unity. The book labels 20 log₁₀|S₁₁| = −13.98 dB as return loss.",
+    "reference": "§2.2, pp. 9–10, Eqs. (2.9), (2.10), (2.16)",
+    "options": null,
+    "criteria": [
+      "Correct IL, RL, reflected fraction, and VSWR",
+      "Uses power conservation to explain why it is not lossless"
+    ]
+  },
+  {
+    "id": 8,
+    "chapter": 2,
+    "prompt": "A series impedance Z is followed by a shunt admittance Y. Their ABCD matrices are [[1,Z],[0,1]] and [[1,0],[Y,1]]. Find the cascade matrix. Would reversing the order generally give the same matrix?",
+    "answer": "Multiplication in physical cascade order gives [[1+ZY,Z],[Y,1]]. Reversing gives [[1,Z],[Y,1+YZ]], which is generally different. Cascade matrices do not generally commute.",
+    "reference": "§2.5–2.7, pp. 12–17, Fig. 2.2 and Eq. (2.36)",
+    "options": null,
+    "criteria": [
+      "Correct cascade matrix",
+      "Correct reversed matrix or a clear explanation of noncommutativity"
+    ]
+  },
+  {
+    "id": 9,
+    "chapter": 2,
+    "prompt": "Choose the convenient network representation for (a) parallel connection, (b) series connection, and (c) cascade connection. When connecting subnetworks described by S parameters, what reference-impedance condition must hold at their interface?",
+    "answer": "Parallel: add Y matrices. Series: add Z matrices. Cascade: multiply ABCD matrices in order. Connected ports must use the same reference impedance when their S parameters are evaluated, or the data must first be consistently renormalized.",
+    "reference": "§2.7–2.8, pp. 14–18",
+    "options": null,
+    "criteria": [
+      "Correct representations and operations for all three connections",
+      "States the matching reference-impedance requirement"
+    ]
+  },
+  {
+    "id": 10,
+    "chapter": 2,
+    "prompt": "For a symmetric reciprocal two-port, the even-mode reflection coefficient is Γe = 0.60 and the odd-mode coefficient is Γo = −0.20. Find S₁₁ and S₂₁. What boundary condition is used at the symmetry plane for each mode?",
+    "answer": "S₁₁ = (Γe+Γo)/2 = 0.20; S₂₁ = (Γe−Γo)/2 = 0.40. The even-mode half circuit is open at the symmetry plane; the odd-mode half circuit is shorted there.",
+    "reference": "§2.9, pp. 18–21, Eq. (2.44)",
+    "options": null,
+    "criteria": [
+      "Correct S₁₁ and S₂₁",
+      "Correct even/open and odd/short boundary conditions"
+    ]
+  },
+  {
+    "id": 11,
+    "chapter": 3,
+    "prompt": "Which response has a maximally flat amplitude near the origin and no finite transmission zeros in its lowpass prototype?",
+    "answer": "B. Butterworth. Its normalized amplitude-squared response is 1/(1+Ω²ⁿ).",
+    "reference": "§3.1.3, pp. 31–32",
+    "options": [
+      "Elliptic",
+      "Butterworth",
+      "All-pass",
+      "Gaussian/Bessel maximally flat group delay"
+    ],
+    "criteria": null,
+    "correct": 1
+  },
+  {
+    "id": 12,
+    "chapter": 3,
+    "prompt": "Which response has equal ripple in both passband and stopband and finite-frequency transmission zeros?",
+    "answer": "C. Elliptic. These zeros support a sharper transition for a given order, at the expense of ripple and delay behavior.",
+    "reference": "§3.1.5, pp. 34–35",
+    "options": [
+      "Butterworth",
+      "Chebyshev as defined in §3.1.4",
+      "Elliptic",
+      "All-pass"
+    ],
+    "criteria": null,
+    "correct": 2
+  },
+  {
+    "id": 13,
+    "chapter": 3,
+    "prompt": "A Butterworth lowpass prototype must provide at least 30 dB attenuation at Ωs = 2. Use n ≥ log₁₀(10^(As/10)−1)/(2 log₁₀Ωs) to find the minimum integer order.",
+    "answer": "n ≥ log₁₀(999)/(2 log₁₀2) ≈ 4.982, so choose n = 5. Order 4 gives about 24.10 dB; order 5 gives about 30.11 dB.",
+    "reference": "§3.2.1, p. 41, Eq. (3.25)",
+    "options": null,
+    "criteria": [
+      "Correct numerical lower bound",
+      "Rounds upward to order 5"
+    ]
+  },
+  {
+    "id": 14,
+    "chapter": 3,
+    "prompt": "Under a lowpass-to-bandstop transformation, what replaces (a) a series inductor and (b) a shunt capacitor? Explain why both new branches reject the center frequency.",
+    "answer": "A series inductor becomes a parallel LC resonator in the series path; its ideal impedance is infinite at resonance. A shunt capacitor becomes a series LC resonator in a shunt branch; its ideal impedance is zero at resonance. Either blocks transmission at the center frequency.",
+    "reference": "§3.3.4, pp. 53–55, Fig. 3.16",
+    "options": null,
+    "criteria": [
+      "Correct transformed LC structures and placement",
+      "Explains series open and shunt short at resonance"
+    ]
+  },
+  {
+    "id": 15,
+    "chapter": 3,
+    "prompt": "Scale a normalized series inductance gL = 1 and shunt capacitance gC = 2 to a 50 Ω lowpass with fc = 2 GHz. Use L = Z₀gL/(2πfc) and C = gC/(Z₀2πfc).",
+    "answer": "L = 3.979 nH and C = 3.183 pF. The prototype is normalized to unit cutoff angular frequency and unit source impedance or admittance; scaling sets the physical frequency and impedance.",
+    "reference": "§3.3.1, pp. 49–50, Eqs. (3.37)–(3.38)",
+    "options": null,
+    "criteria": [
+      "Correct inductance with units",
+      "Correct capacitance with units"
+    ]
+  },
+  {
+    "id": 16,
+    "chapter": 3,
+    "prompt": "Why does finite unloaded Q limit notch depth? Name two physical loss mechanisms and explain the distinction between unloaded Q and coupling to the external circuit.",
+    "answer": "Conductor resistance, dielectric loss, and radiation or housing loss dissipate stored energy, making the resonator’s ideal short/open imperfect and limiting maximum rejection. Unloaded Q describes the resonator’s own loss; external loading/coupling also shapes the observed bandwidth and response, so a measured notch bandwidth alone is not automatically the unloaded Q.",
+    "reference": "§3.6.1, pp. 70–71; §3.6.3, pp. 73–75; §4.3.3, pp. 102–104",
+    "options": null,
+    "criteria": [
+      "Connects finite Q to finite resonance impedance and notch depth",
+      "Names two losses and distinguishes internal loss from external coupling"
+    ]
+  },
+  {
+    "id": 17,
+    "chapter": 4,
+    "prompt": "Why is ordinary microstrip usually treated as quasi-TEM rather than exactly TEM?",
+    "answer": "A. Its fields occupy both air and substrate. Longitudinal field components exist but can be small enough for a TEM approximation.",
+    "reference": "§4.1.1–4.1.3, pp. 77–78",
+    "options": [
+      "Its inhomogeneous air/substrate medium produces small longitudinal fields",
+      "Its entire field lies in a single homogeneous dielectric",
+      "Its conductor is necessarily superconducting",
+      "Its electrical length is always much less than 90°"
+    ],
+    "criteria": null,
+    "correct": 0
+  },
+  {
+    "id": 18,
+    "chapter": 4,
+    "prompt": "An electrically short, high-impedance line in a lower-impedance through path primarily approximates which element?",
+    "answer": "D. A series inductor. Its unwanted shunt susceptance becomes less significant when the impedance contrast is sufficiently large.",
+    "reference": "§4.3.2.2, p. 97, Fig. 4.7",
+    "options": [
+      "A shunt inductor",
+      "A series capacitor",
+      "A shunt capacitor",
+      "A series inductor"
+    ],
+    "criteria": null,
+    "correct": 3
+  },
+  {
+    "id": 19,
+    "chapter": 4,
+    "prompt": "For f = 3 GHz and εeff = 4, calculate λg, the nominal quarter-wave length, and the nominal half-wave length. Ignore dispersion and end effects.",
+    "answer": "λg = c/(f√εeff) = 50 mm; quarter-wave = 12.5 mm; half-wave = 25 mm.",
+    "reference": "§4.1.5, p. 80, Eqs. (4.6)–(4.9)",
+    "options": null,
+    "criteria": [
+      "Correct guided wavelength with units",
+      "Correct quarter-wave and half-wave lengths"
+    ]
+  },
+  {
+    "id": 20,
+    "chapter": 4,
+    "prompt": "For a lossless stub with electrical length θ, use Zopen = −jZc cotθ and Zshort = jZc tanθ. What input impedance does each present at θ = π/2? Which shunt-connected stub can produce a notch there?",
+    "answer": "At a quarter wavelength, an open-terminated stub presents a short circuit and a short-terminated stub presents an open circuit. The shunt open-terminated quarter-wave stub shorts the through line and produces a notch. The shunt short-terminated quarter-wave stub does not short the through line at this frequency.",
+    "reference": "§2.6, p. 14; §4.3.2.2–4.3.2.3, pp. 98–101",
+    "options": null,
+    "criteria": [
+      "Correct quarter-wave impedances for both terminations",
+      "Identifies the shunt open-terminated stub as the notch element"
+    ]
+  },
+  {
+    "id": 21,
+    "chapter": 4,
+    "prompt": "An open-ended quarter-wave stub needs an effective length of 12.5 mm, and its modeled open-end extension is Δl = 0.4 mm. What physical length should you begin with? Why is this correction needed?",
+    "answer": "Begin with 12.5−0.4 = 12.1 mm. Fringing fields extend beyond the metal end, making the stub electrically longer than its physical conductor length.",
+    "reference": "§4.3.1.2, p. 91; §5.1.2, p. 113",
+    "options": null,
+    "criteria": [
+      "Correct physical length",
+      "Explains fringing fields and the sign of the correction"
+    ]
+  },
+  {
+    "id": 22,
+    "chapter": 4,
+    "prompt": "Describe the voltage relationship and symmetry-plane wall for the even and odd modes of symmetric coupled microstrip lines. Why must a model allow the modes to have different phase velocities?",
+    "answer": "Even: equal voltages or same-sign charges, with a magnetic wall at the symmetry plane. Odd: opposite voltages or opposite-sign charges, with an electric wall. The different field distributions sample air and substrate differently, producing different effective permittivities and phase velocities.",
+    "reference": "§4.2, pp. 84–87, Fig. 4.3",
+    "options": null,
+    "criteria": [
+      "Correct voltage relationships and walls for both modes",
+      "Explains unequal effective permittivities and phase velocities"
+    ]
+  },
+  {
+    "id": 23,
+    "chapter": 5,
+    "prompt": "In a stepped-impedance lowpass, which line sections approximate the prototype elements?",
+    "answer": "B. High-impedance sections approximate series inductors; low-impedance sections approximate shunt capacitors.",
+    "reference": "§5.1.1, pp. 109–111",
+    "options": [
+      "High impedance → shunt capacitance; low impedance → series inductance",
+      "High impedance → series inductance; low impedance → shunt capacitance",
+      "All sections are half-wave resonators",
+      "All sections must have the same characteristic impedance"
+    ],
+    "criteria": null,
+    "correct": 1
+  },
+  {
+    "id": 24,
+    "chapter": 5,
+    "prompt": "Which description matches a conventional interdigital bandpass filter in this chapter?",
+    "answer": "C. Quarter-wave resonators with alternating shorted ends. Its second passband is approximately at 3f₀ rather than the usual 2f₀ response of half-wave filters.",
+    "reference": "§5.2.4, pp. 133–134",
+    "options": [
+      "Half-wave open resonators coupled only through end gaps",
+      "Identical radial stubs in a DC feed",
+      "Quarter-wave resonators with alternating shorted ends",
+      "Only series capacitors in a through path"
+    ],
+    "criteria": null,
+    "correct": 2
+  },
+  {
+    "id": 25,
+    "chapter": 5,
+    "prompt": "Compare end-coupled and parallel-coupled half-wave bandpass filters. Which usually supports a wider bandwidth for a given practical gap, and why? What is the physical idea behind a hairpin filter?",
+    "answer": "Parallel coupling usually gives stronger coupling for a practical spacing because adjacent resonators interact over an extended parallel region, allowing wider bandwidth than end-gap coupling. A hairpin folds a half-wave resonator into a U shape to save area; folding changes coupling lengths and introduces interaction between the arms.",
+    "reference": "§5.2.1–5.2.3, pp. 121–131",
+    "options": null,
+    "criteria": [
+      "Correct coupling and bandwidth comparison",
+      "Explains hairpin folding and a coupling consequence"
+    ]
+  },
+  {
+    "id": 26,
+    "chapter": 5,
+    "prompt": "For a three-resonator bandpass, let g₀ = g₄ = 1, g₁ = g₃ = 1.0316, g₂ = 1.1474, and FBW = 0.10. Use Qe,in = g₀g₁/FBW, Qe,out = g₃g₄/FBW, and M₁₂ = FBW/√(g₁g₂). Find the two external Q values and M₁₂ = M₂₃.",
+    "answer": "Qe,in = Qe,out = 10.316; M₁₂ = M₂₃ ≈ 0.09192. External Q sets the required input/output loading, while M sets coupling between neighboring resonators.",
+    "reference": "§5.2.3, p. 129, Eq. (5.24)",
+    "options": null,
+    "criteria": [
+      "Both external Q values correct",
+      "Both coupling coefficients correct"
+    ]
+  },
+  {
+    "id": 27,
+    "chapter": 5,
+    "prompt": "How does capacitive loading change the resonator length in a conventional combline filter? Name one useful consequence and one limitation of increasing the loading.",
+    "answer": "A grounded combline resonator with capacitance at its other end resonates with a line shorter than λg₀/4. Increasing loading can reduce size and move the next passband farther from the desired one. It also requires heavier loading and can reduce unloaded Q; lumped capacitors provide a means of tuning.",
+    "reference": "§5.2.5, pp. 142–145",
+    "options": null,
+    "criteria": [
+      "Correct direction of the length change and one benefit",
+      "Identifies a relevant loading or Q limitation"
+    ]
+  },
+  {
+    "id": 28,
+    "chapter": 5,
+    "prompt": "In the stub bandpass examples, what lengths are used for (a) short-circuited shunt stubs and (b) their open-circuited replacements? Why can similar passbands coexist with different stopbands?",
+    "answer": "The short-circuited stubs are λg₀/4; the open-circuited replacements are λg₀/2, often implemented as two quarter-wave portions. Both have zero admittance at the desired midband, and the synthesis matches their susceptance at a passband edge. Their other resonance conditions differ, so transmission zeros and spurious passbands differ.",
+    "reference": "§5.2.7, pp. 151–157",
+    "options": null,
+    "criteria": [
+      "Correct stub lengths and terminations",
+      "Explains local passband matching versus different out-of-band resonances"
+    ]
+  },
+  {
+    "id": 29,
+    "chapter": 6,
+    "prompt": "For a narrow notch, why can the coupled-resonator structures of Fig. 6.5 be preferable to the direct open-stub synthesis in §6.2.2?",
+    "answer": "A. The direct open-stub synthesis demands impractically high stub impedances as the stopband becomes very narrow, while coupled resonators provide another way to realize the needed slope parameters.",
+    "reference": "§6.2.1, pp. 168–175; §6.2.2, pp. 176–178",
+    "options": [
+      "Very narrow direct open-stub designs can require impractically high stub impedances",
+      "Open stubs have no transmission zeros",
+      "Coupled resonators guarantee unlimited tuning range",
+      "Direct open stubs cannot reject RF"
+    ],
+    "criteria": null,
+    "correct": 0
+  },
+  {
+    "id": 30,
+    "chapter": 6,
+    "prompt": "What makes the optimum bandstop design in §6.2.3 more selective for the same number of stubs?",
+    "answer": "D. The connecting unit elements contribute to the synthesized filtering response instead of serving only as redundant separation elements.",
+    "reference": "§6.2.3, pp. 182–188",
+    "options": [
+      "Every conductor is made lossless",
+      "The filter uses no connecting lines",
+      "The resonance frequency must be increased",
+      "The unit elements contribute to the filtering function"
+    ],
+    "criteria": null,
+    "correct": 3
+  },
+  {
+    "id": 31,
+    "chapter": 6,
+    "prompt": "For the narrow-band example with equal-ripple edges f₁ = 3.3 GHz and f₂ = 3.5 GHz, calculate f₀ = √(f₁f₂) and FBW = (f₂−f₁)/f₀. Are these specified edges the −3 dB edges?",
+    "answer": "f₀ = √11.55 ≈ 3.39853 GHz; FBW ≈ 0.058849 = 5.8849%. These are the 0.1 dB equal-ripple edges in the example, not the single-resonator −3 dB edges used for slope extraction.",
+    "reference": "§6.2.1, pp. 169–175, Eq. (6.10)",
+    "options": null,
+    "criteria": [
+      "Correct f₀ and FBW",
+      "Distinguishes equal-ripple edges from the −3 dB extraction bandwidth"
+    ]
+  },
+  {
+    "id": 32,
+    "chapter": 6,
+    "prompt": "A single narrow-band bandstop resonator has f₀ = 3.4 GHz and a −3 dB notch width Δf₃dB = 0.10 GHz. Find x/Z₀ using x/Z₀ = f₀/(2Δf₃dB). If the width doubles at fixed f₀, what happens to this normalized slope?",
+    "answer": "x/Z₀ = 3.4/(2×0.10) = 17. If the width becomes 0.20 GHz, the slope becomes 8.5, half as large. These relations apply to the single-resonator narrow-band extraction model; the series parallel-resonant model has the same formula for b/Y₀.",
+    "reference": "§6.2.1, pp. 172–174, Eqs. (6.17), (6.22)",
+    "options": null,
+    "criteria": [
+      "Correct normalized slope",
+      "Correct inverse relationship and new value"
+    ]
+  },
+  {
+    "id": 33,
+    "chapter": 6,
+    "prompt": "Identify the main-line/resonator coupling in Fig. 6.5(a), Fig. 6.5(b), and Fig. 6.8. What are the nominal half-wave resonator lengths and inter-resonator spacings in the Fig. 6.5 narrow-band structures?",
+    "answer": "Fig. 6.5(a): electric coupling to straight resonators. Fig. 6.5(b): magnetic coupling to hairpins. Fig. 6.8: mixed electric and magnetic coupling to L-resonators. The resonators are approximately λg₀/2 long and spaced λg₀/4 apart along the main line.",
+    "reference": "§6.2.1, pp. 168–175, Figs. 6.5, 6.8",
+    "options": null,
+    "criteria": [
+      "Correct coupling descriptions for all three figures",
+      "Correct nominal resonator lengths and main-line spacings"
+    ]
+  },
+  {
+    "id": 34,
+    "chapter": 6,
+    "prompt": "The open-stub bandstop example has edges 1.25 and 3.75 GHz. Use the arithmetic center f₀ = (f₁+f₂)/2 and FBW = (f₂−f₁)/f₀ for this commensurate-line design. Find f₀ and FBW, then predict the next spurious stopband center for nondispersive lines. Why is this center definition different from the one in Question 31?",
+    "answer": "f₀ = 2.5 GHz; FBW = 1.0 = 100%; next spurious stopband is at 3f₀ = 7.5 GHz. The equal-electrical-length line synthesis uses a tangent/Richards mapping and arithmetic symmetry about f₀; the narrow-band prototype transformation in Question 31 uses the geometric center. Center and bandwidth definitions must follow the synthesis being used.",
+    "reference": "§6.2.2, pp. 177–182, Eqs. (6.23)–(6.24)",
+    "options": null,
+    "criteria": [
+      "Correct center, FBW, and next spurious stopband",
+      "Explains the different synthesis mappings and center conventions"
+    ]
+  },
+  {
+    "id": 35,
+    "chapter": 6,
+    "prompt": "In Fig. 6.15(a), trace the intended RF path and the DC bias path. Why is a quarter-wave connecting line needed before the first radial stub? Does this arrangement intend to notch the through RF path?",
+    "answer": "RF travels between ports 1 and 2; DC enters port 3 and reaches the RF line through the bias branch. The radial stub presents a low RF impedance, and a quarter-wave connecting line transforms it into a high impedance at junction A, preventing the bias branch from loading the RF path. RF rejection is assessed from RF-to-bias transmission S₃₁, while the desired RF through path is S₂₁; the intended notch is in the bias branch.",
+    "reference": "§6.2.4, pp. 188–190, Fig. 6.15",
+    "options": null,
+    "criteria": [
+      "Correct RF/DC paths and impedance transformation",
+      "Distinguishes S₃₁ rejection from desired S₂₁ transmission"
+    ]
+  },
+  {
+    "id": 36,
+    "chapter": 6,
+    "prompt": "You want to adapt a chapter 6 circuit to this project’s commanded 2–8 GHz notch. Pick one signal-path figure as a starting topology, describe how geometry or loading could move its notch, and list two checks needed before claiming that tuning range.",
+    "answer": "One plausible starting topology is the coupled L-resonator network of Fig. 6.8: changing effective resonator length or introducing reactive loading would move resonance. Figs. 6.5 or 6.11(a) are also acceptable with a correct explanation. Check the center, rejection, bandwidth, passband loss/match, losses, parasitics, spurious responses, and tolerances across the entire tuning range in EM simulation and measurements. The chapter’s fixed-frequency examples do not demonstrate a commanded 2–8 GHz tunable device; multiple resonators and their coupling must remain suitable as tuning changes.",
+    "reference": "§6.2.1–6.2.3, pp. 168–188; application question based on those topologies",
+    "options": null,
+    "criteria": [
+      "Chooses a signal-path topology and explains a plausible resonance shift",
+      "Names two useful validations and treats the requested range as unverified"
+    ]
+  }
+]

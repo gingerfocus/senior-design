@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" width="100%" height="100%" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+  <defs>
+    <!-- Gradients -->
+    <linearGradient id="trace-cu" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fbd38d"/>
+      <stop offset="50%" stop-color="#f6ad55"/>
+      <stop offset="100%" stop-color="#ed8936"/>
+    </linearGradient>
+    <linearGradient id="cone-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="60%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="smd-cap" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="25%" stop-color="#cbd5e1"/>
+      <stop offset="25.1%" stop-color="#b48356"/>
+      <stop offset="74.9%" stop-color="#b48356"/>
+      <stop offset="75%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <linearGradient id="smd-res" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="20%" stop-color="#cbd5e1"/>
+      <stop offset="20.1%" stop-color="#1e293b"/>
+      <stop offset="79.9%" stop-color="#1e293b"/>
+      <stop offset="80%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+
+    <marker id="arrow" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+      <polygon points="0,1.5 7,4 0,6.5" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrow-ret" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+      <polygon points="0,1.5 7,4 0,6.5" fill="#f43f5e"/>
+    </marker>
+
+    <!-- Via Definition -->
+    <g id="gnd-via">
+      <circle cx="0" cy="0" r="3.2" fill="#94a3b8" stroke="#475569" stroke-width="0.8"/>
+      <circle cx="0" cy="0" r="1.5" fill="#0f172a"/>
+    </g>
+  </defs>
+
+  <!-- 1. BASE BOARD (Matching User's Drawing) -->
+  <!-- Green Substrate Area -->
+  <rect x="20" y="25" width="720" height="470" rx="18" fill="#86efac" stroke="#1e293b" stroke-width="2.2"/>
+
+  <!-- Orange Microstrip Feedline -->
+  <rect x="20" y="195" width="720" height="130" rx="14" fill="#fed7aa" stroke="#1e293b" stroke-width="2.2"/>
+
+  <!-- White Open-Loop Resonator Channel -->
+  <!-- Left Vertical Arm -->
+  <path d="M 260 215 L 260 305 L 282 305 L 282 237 L 460 237 L 460 215 Z" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+  <!-- Bottom Arm -->
+  <path d="M 260 305 L 460 305 L 460 283 L 282 283 L 282 305 Z" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+  <!-- Right Side with Center Gap -->
+  <!-- Top-right arm (Upper vertical segment) -->
+  <path d="M 438 215 L 460 215 L 468 250 L 446 250 Z" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+  <!-- Bottom-right arm (Lower vertical segment) -->
+  <path d="M 446 270 L 468 270 L 460 305 L 438 305 Z" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+  <!-- Gap in Right Arm is between Y=250 and Y=270 (20 px open copper bridge) -->
+
+  <!-- Inner Island Label -->
+  <text x="355" y="265" font-size="12" font-weight="700" fill="#9a3412" text-anchor="middle">Inner Conductor Island</text>
+  <text x="355" y="278" font-size="10" fill="#c2410c" text-anchor="middle">(Copper)</text>
+
+  <!-- 2. ORIGINAL YELLOW VARACTORS -->
+  <!-- Top Varactor -->
+  <rect x="330" y="213" width="46" height="26" rx="2" fill="#fef08a" stroke="#1e293b" stroke-width="1.8"/>
+  <!-- Diode Polarity Symbol (Cathode Left, Anode Right) -->
+  <polygon points="360,219 360,233 346,226" fill="#0f172a"/>
+  <line x1="344" y1="218" x2="344" y2="234" stroke="#0f172a" stroke-width="2.5"/>
+  <text x="334" y="222" font-size="8.5" font-weight="700" fill="#0f172a">K</text>
+  <text x="364" y="222" font-size="8.5" font-weight="700" fill="#0f172a">A</text>
+
+  <!-- Bottom Varactor -->
+  <rect x="330" y="281" width="46" height="26" rx="2" fill="#fef08a" stroke="#1e293b" stroke-width="1.8"/>
+  <!-- Diode Polarity Symbol (Cathode Left, Anode Right) -->
+  <polygon points="360,287 360,301 346,294" fill="#0f172a"/>
+  <line x1="344" y1="286" x2="344" y2="302" stroke="#0f172a" stroke-width="2.5"/>
+  <text x="334" y="290" font-size="8.5" font-weight="700" fill="#0f172a">K</text>
+  <text x="364" y="290" font-size="8.5" font-weight="700" fill="#0f172a">A</text>
+
+  <!-- 3. NEW LINES TO DRAW (OVERLAY) -->
+
+  <!-- LINE 1: HIGH-Z INVERTER LINE (CYAN) -->
+  <circle cx="260" cy="260" r="4.5" fill="#38bdf8" stroke="#0284c7" stroke-width="1.2"/>
+  <path d="M 260 260 L 195 260 L 195 130" fill="none" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 260 260 L 195 260 L 195 130" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- LINE 2: RADIAL CONE STUB (GOLD / CONE) -->
+  <path d="M 195 130 L 148 83 A 54 54 0 0 1 195 76 Z" fill="url(#cone-gold)" stroke="#b45309" stroke-width="1.5"/>
+  <circle cx="195" cy="130" r="3" fill="#ffffff" stroke="#b45309" stroke-width="1"/>
+
+  <!-- LINE 3: RF CHOKE, DAMPING RESISTOR & DECOUPLING (EMERALD) -->
+  <line x1="195" y1="130" x2="160" y2="130" stroke="#10b981" stroke-width="2.4"/>
+
+  <!-- SMT RF Choke (0402 Inductor, 47 nH) -->
+  <rect x="138" y="122" width="22" height="16" rx="2" fill="#064e3b" stroke="#34d399" stroke-width="1.2"/>
+  <path d="M 141 130 Q 144 124 147 130 T 153 130 T 157 130" fill="none" stroke="#6ee7b7" stroke-width="1.4"/>
+  <text x="149" y="116" font-size="9" font-weight="700" fill="#34d399" text-anchor="middle">RF Choke</text>
+
+  <line x1="138" y1="130" x2="120" y2="130" stroke="#10b981" stroke-width="2.4"/>
+
+  <!-- SMT Damping Resistor (R_bias = 10 kΩ) -->
+  <rect x="100" y="123" width="20" height="14" rx="2" fill="url(#smd-res)" stroke="#475569" stroke-width="1"/>
+  <text x="110" y="116" font-size="8.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">10 kΩ</text>
+
+  <line x1="100" y1="130" x2="75" y2="130" stroke="#10b981" stroke-width="2.4"/>
+
+  <!-- Bypass Caps (10 pF & 100 nF) to Ground Vias -->
+  <rect x="75" y="136" width="14" height="18" rx="2" fill="url(#smd-cap)" stroke="#475569" stroke-width="0.8"/>
+  <use href="#gnd-via" x="82" y="162"/>
+  <line x1="82" y1="154" x2="82" y2="162" stroke="#475569" stroke-width="1.5"/>
+  <text x="82" y="174" font-size="8" fill="#94a3b8" text-anchor="middle">GND Via</text>
+
+  <!-- Terminal Pad for +V_tune -->
+  <rect x="42" y="120" width="24" height="20" rx="3" fill="#f59e0b" stroke="#b45309" stroke-width="1.2"/>
+  <circle cx="54" cy="130" r="4.5" fill="#090d16" stroke="#fef08a" stroke-width="1.2"/>
+  <text x="54" y="108" font-size="11" font-weight="800" fill="#38bdf8" text-anchor="middle">+V_tune</text>
+  <text x="54" y="152" font-size="8.5" fill="#94a3b8" text-anchor="middle">(0–24V DC)</text>
+
+  <!-- LINE 4: DC GROUND RETURN BLEEDERS (MAGENTA / RED) -->
+  <!-- Upper Anode Bleeder from (468, 230) -->
+  <path d="M 460 230 L 515 230 L 515 155" fill="none" stroke="#f43f5e" stroke-width="2.2" stroke-linecap="round"/>
+  <rect x="506" y="135" width="18" height="20" rx="2" fill="url(#smd-res)" stroke="#f43f5e" stroke-width="1"/>
+  <text x="532" y="148" font-size="9" font-weight="700" fill="#f43f5e">100 kΩ</text>
+  <use href="#gnd-via" x="515" y="118"/>
+  <line x1="515" y1="135" x2="515" y2="118" stroke="#475569" stroke-width="1.5"/>
+  <text x="515" y="108" font-size="8" fill="#94a3b8" text-anchor="middle">GND Via</text>
+
+  <!-- Lower Anode Bleeder from (468, 290) -->
+  <path d="M 460 290 L 515 290 L 515 365" fill="none" stroke="#f43f5e" stroke-width="2.2" stroke-linecap="round"/>
+  <rect x="506" y="365" width="18" height="20" rx="2" fill="url(#smd-res)" stroke="#f43f5e" stroke-width="1"/>
+  <text x="532" y="378" font-size="9" font-weight="700" fill="#f43f5e">100 kΩ</text>
+  <use href="#gnd-via" x="515" y="405"/>
+  <line x1="515" y1="385" x2="515" y2="405" stroke="#475569" stroke-width="1.5"/>
+  <text x="515" y="420" font-size="8" fill="#94a3b8" text-anchor="middle">GND Via</text>
+
+  <!-- LINE 5: IN-LINE DC BLOCKING CAPACITORS (C_BLK) -->
+  <rect x="120" y="247" width="22" height="26" rx="2" fill="url(#smd-cap)" stroke="#475569" stroke-width="1.2"/>
+  <text x="131" y="240" font-size="9.5" font-weight="700" fill="#cbd5e1" text-anchor="middle">C_blk</text>
+  <text x="131" y="287" font-size="8" fill="#94a3b8" text-anchor="middle">10 pF</text>
+
+  <rect x="580" y="247" width="22" height="26" rx="2" fill="url(#smd-cap)" stroke="#475569" stroke-width="1.2"/>
+  <text x="591" y="240" font-size="9.5" font-weight="700" fill="#cbd5e1" text-anchor="middle">C_blk</text>
+  <text x="591" y="287" font-size="8" fill="#94a3b8" text-anchor="middle">10 pF</text>
+
+  <!-- Port Labels -->
+  <text x="40" y="264" font-size="14" font-weight="800" fill="#1e293b">Port 1 (RF In)</text>
+  <text x="700" y="264" font-size="14" font-weight="800" fill="#1e293b" text-anchor="end">Port 2 (RF Out)</text>
+
+  <!-- CALLOUT ANNOTATION ARROWS -->
+  <g>
+    <line x1="210" y1="295" x2="235" y2="265" stroke="#38bdf8" stroke-width="1.2" marker-end="url(#arrow)"/>
+    <text x="210" y="315" font-size="10.5" font-weight="700" fill="#38bdf8" text-anchor="middle">Line 1: λg/4 Bias Tap</text>
+    <text x="210" y="328" font-size="9" fill="#93c5fd" text-anchor="middle">(W = 0.35 mm, Z0 ≈ 91 Ω)</text>
+  </g>
+
+  <g>
+    <line x1="265" y1="75" x2="215" y2="95" stroke="#fbbf24" stroke-width="1.2"/>
+    <text x="270" y="72" font-size="11" font-weight="700" fill="#fbbf24">Line 2: 60° Radial Cone Stub</text>
+    <text x="270" y="85" font-size="9" fill="#fde68a">Broadband Virtual Short at Apex (ro ≈ λg/4)</text>
+  </g>
+
+  <g>
+    <line x1="570" y1="210" x2="525" y2="230" stroke="#f43f5e" stroke-width="1.2" marker-end="url(#arrow-ret)"/>
+    <text x="575" y="210" font-size="10.5" font-weight="700" fill="#f43f5e">Line 4: Anode Bleeder Lines</text>
+    <text x="575" y="222" font-size="9" fill="#fda4af">100 kΩ Resistors to GND Vias (0V DC Return)</text>
+  </g>
+
+  <!-- Diode Symmetry Box -->
+  <rect x="250" y="440" width="280" height="42" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="390" y="457" font-size="10" font-weight="700" fill="#f8fafc" text-anchor="middle">Varactor Polarity: Common-Cathode Push-Pull</text>
+  <text x="390" y="472" font-size="8.5" fill="#94a3b8" text-anchor="middle">Cathodes face Node L (+V_tune); Anodes face Node R (0V Return)</text>
+</svg>

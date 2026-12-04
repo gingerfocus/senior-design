@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tunable notch proposal: next HFSS designs</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: var(--font-sans, system-ui, -apple-system, sans-serif); color: var(--foreground, #1b1b1b); line-height: 1.5; margin: 0; }
+  main { max-width: 900px; margin: 0 auto; padding: 8px 0 32px; }
+  h1 { font-size: 1.45rem; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; margin: 28px 0 8px; border-bottom: 1px solid var(--border, #ccc); padding-bottom: 4px; }
+  h3 { font-size: 1rem; margin: 0 0 6px; }
+  p, li { font-size: 0.93rem; }
+  .muted { color: var(--muted-foreground, #666); }
+  .card { border: 1px solid var(--border, #ccc); border-radius: var(--radius, 8px); padding: 16px; margin: 14px 0; }
+  .warn { border-left: 4px solid var(--warning, #c98a00); }
+  .grid { display: grid; grid-template-columns: 220px 1fr; gap: 16px; align-items: start; }
+  @media (max-width: 620px) { .grid { grid-template-columns: 1fr; } }
+  svg { width: 100%; height: auto; }
+  svg .sub { fill: none; }
+  svg .cu { fill: #e8783c; }
+  svg .gnd { fill: var(--muted-foreground, #777); }
+  svg .lbl { font: 10px var(--font-mono, monospace); fill: var(--foreground, #222); }
+  svg .var { fill: none; stroke: var(--accent, #3a6ff0); stroke-width: 2; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.86rem; margin: 8px 0; }
+  th, td { border-bottom: 1px solid var(--border, #ddd); padding: 4px 6px; text-align: left; vertical-align: top; }
+  th { font-weight: 600; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  code { font-family: var(--font-mono, monospace); font-size: 0.85em; background: var(--code-background, rgba(127,127,127,.12)); padding: 0 3px; border-radius: 3px; }
+  .tag { display: inline-block; font-size: 0.75rem; padding: 1px 8px; border-radius: 99px; border: 1px solid var(--border, #ccc); margin-right: 4px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Tunable notch proposal: next HFSS designs</h1>
+<p class="muted">Based on the preliminary HFSS model (straight line with 10 side strips, 2.5–3.0 GHz sweep). Stackup assumed from <code>docs/hfss-configurations.md</code>: RO4350B, h = 0.508 mm, εr = 3.66. All numbers are lossless transmission-line estimates and need checking in HFSS.</p>
+
+<h2>1. What the current model shows</h2>
+<div class="card warn">
+<p><b>The current result does not contain a notch yet.</b> A notch shows a deep dip in <b>S21</b> (green), with S11 rising toward 0 dB at the same frequency. In your plot, S21 stays between −1.4 and −0.6 dB, and only <b>S11</b> (red) dips, reaching −24.6 dB at 2.95 GHz. That dip is a <i>match</i>, not a rejection.</p>
+<ul>
+  <li><b>The strips are much too short to resonate below 3 GHz.</b> An open strip coupled to the line resonates when it is about λg/2 long. That is roughly 31 mm at 2.9 GHz. A shunt stub needs about λg/4, roughly 15 mm. Each strip is only about one to two line widths long, so its resonance is tens of GHz away. Together they add only a little shunt capacitance.</li>
+  <li><b>The strips are also too close together to form a periodic bandgap.</b> A Bragg-type stopband needs a strip spacing near λg/2, about 31 mm at 2.9 GHz.</li>
+  <li><b>The feed is probably not 50 Ω.</b> S11 of −7 dB at 2.5 GHz, together with about 1 dB of loss on a short line, points to a mismatch. The S11 null near 2.95 GHz matches a half-wave resonance of a mismatched line about 30 mm long. On this stackup, 50 Ω needs W ≈ 1.10 mm.</li>
+  <li><b>Check the model units.</b> The view's scale bar reads 0–0.3 mm across the strips. If the model is drawn in mm, the features are tens of µm wide. Confirm with <i>Modeler → Units</i> and measure one strip.</li>
+  <li><b>The sweep is too coarse.</b> The visible corners at 2.92, 2.95, and 2.97 GHz suggest about 25 MHz spacing. A narrow notch can fall between points. Use an interpolating sweep plus 1–2 MHz discrete points around the minimum.</li>
+</ul>
+</div>
+
+<h2>2. Proposed design sequence</h2>
+<p>Each design builds on the previous one. Designs 1–3 are the core tunable deliverable. Designs 4–5 address the specification items for depth, bandwidth, and on/off control. Target band: <b>2.0–3.0 GHz</b>, which matches your current sweep and bank 0. Section 3 gives the scaling to 5.25–5.85 GHz.</p>
+
+<div class="card">
+<div class="grid">
+<svg viewBox="0 0 220 120" role="img" aria-label="Straight line with one open stub">
+  <rect class="cu" x="5" y="80" width="210" height="12"/>
+  <rect class="cu" x="106" y="15" width="8" height="65"/>
+  <text class="lbl" x="120" y="45">L ≈ 15.4</text>
+  <text class="lbl" x="8" y="108">W50 = 1.10 mm</text>
+</svg>
+<div>
+<h3>D0 · Baseline plus fixed λ/4 stub <span class="tag">validation</span></h3>
+<p>Start with a 1.10 mm × 32 mm line only. Pass criteria: S11 &lt; −20 dB and S21 &gt; −0.3 dB across 2–3 GHz. Then add one open shunt stub, 0.5 mm wide and about 15.4 mm long, which is λg/4 at 2.9 GHz after open-end correction. Expect an S21 notch deeper than 20 dB, fairly wide. This checks the ports, units, and sweep before adding tuning. Sweep L by ±1 mm and confirm the notch moves by about 6% per mm.</p>
+</div></div></div>
+
+<div class="card">
+<div class="grid">
+<svg viewBox="0 0 220 120" role="img" aria-label="Stub terminated by varactor to via">
+  <rect class="cu" x="5" y="80" width="210" height="12"/>
+  <rect class="cu" x="106" y="30" width="8" height="50"/>
+  <rect class="var" x="103" y="16" width="14" height="10"/>
+  <circle class="gnd" cx="110" cy="8" r="5"/>
+  <text class="lbl" x="122" y="24">C(V)</text>
+  <text class="lbl" x="122" y="60">L = 10 mm</text>
+  <text class="lbl" x="120" y="10">via</text>
+</svg>
+<div>
+<h3>D1 · Varactor-terminated shunt stub <span class="tag">first tunable</span></h3>
+<p>Add a capacitor between the open end of the D0 stub and a grounded via pad. Notch condition: <code>Zr·tan(βL) = 1/(ωC)</code>. With W = 0.5 mm (Zr ≈ 78 Ω) and <b>L = 10 mm</b>:</p>
+<table><tr><th>C (pF)</th><td class="n">0.3</td><td class="n">0.5</td><td class="n">0.7</td><td class="n">1.0</td><td class="n">1.5</td><td class="n">2.0</td></tr>
+<tr><th>f0 (GHz)</th><td class="n">3.27</td><td class="n">2.82</td><td class="n">2.51</td><td class="n">2.19</td><td class="n">1.85</td><td class="n">1.63</td></tr></table>
+<p>A 0.35–1.3 pF swing covers about 3.1–1.95 GHz. That range fits an anti-series pair of SMV1405-class varactors, about 0.63–2.67 pF each. Check this against the datasheet. In HFSS, model the varactor as a lumped RLC sheet across a 0.25 mm gap. Sweep <code>C</code> with Optimetrics first, then add Rs ≈ 0.8 Ω and Ls ≈ 0.5–0.7 nH. Package inductance will pull the high end down.</p>
+<p class="muted">Risk: notch bandwidth and depth change with C, and via inductance shifts the response. This is the simplest way to prove the control-to-frequency workflow.</p>
+</div></div></div>
+
+<div class="card">
+<div class="grid">
+<svg viewBox="0 0 220 120" role="img" aria-label="Side-coupled open-loop resonator with varactor across gap">
+  <rect class="cu" x="5" y="92" width="210" height="12"/>
+  <path class="cu" d="M70 86 h80 v-60 h-35 v6 h29 v48 h-68 v-48 h29 v-6 h-35 z"/>
+  <rect class="var" x="103" y="21" width="14" height="10"/>
+  <text class="lbl" x="122" y="18">C(V)</text>
+  <text class="lbl" x="156" y="60">~5×5 mm</text>
+  <text class="lbl" x="156" y="88">gap g</text>
+</svg>
+<div>
+<h3>D2 · Side-coupled open-loop resonator plus varactor <span class="tag">narrow notch</span></h3>
+<p>This turns your side-coupling idea into a single resonator with the right electrical length. Use a square open loop with W = 0.5 mm, about 20 mm total path length (≈5 mm sides), and the split on the far side bridged by the varactor. Fundamental condition: <code>cot(β·d) = 2ωC·Zr</code>, with d = half the loop length.</p>
+<table><tr><th>C (pF), d = 10 mm</th><td class="n">0.2</td><td class="n">0.3</td><td class="n">0.5</td><td class="n">0.7</td><td class="n">1.0</td></tr>
+<tr><th>f0 (GHz)</th><td class="n">3.02</td><td class="n">2.65</td><td class="n">2.19</td><td class="n">1.90</td><td class="n">1.63</td></tr></table>
+<p>Sweep the coupling gap g from 0.1 to 0.6 mm. A smaller gap gives a deeper but wider notch. A larger gap gives a narrower but shallower one. Corners and coupling shift f0, so fit the curve in HFSS. Note: the repo's bank 0 seed, an 8 mm outer side, comes out at ≤2.1 GHz by this estimate even at 0.2 pF. Start nearer 5 mm.</p>
+<p class="muted">Precedent: Kim et al., SRR/varactor stopband, about 20% tuning near 4 GHz (already in the literature review).</p>
+</div></div></div>
+
+<div class="card">
+<div class="grid">
+<svg viewBox="0 0 220 120" role="img" aria-label="Two ganged stubs a quarter wave apart">
+  <rect class="cu" x="5" y="80" width="210" height="12"/>
+  <rect class="cu" x="56" y="30" width="8" height="50"/><rect class="var" x="53" y="16" width="14" height="10"/>
+  <rect class="cu" x="156" y="30" width="8" height="50"/><rect class="var" x="153" y="16" width="14" height="10"/>
+  <text class="lbl" x="80" y="110">S ≈ 17.7 mm (λg/4 @ 2.5)</text>
+  <text class="lbl" x="80" y="20">one shared bias</text>
+</svg>
+<div>
+<h3>D3 · Two-pole ganged notch <span class="tag">depth ≥ 30–40 dB</span></h3>
+<p>Place two D1 (or D2) resonators about λg/4 apart along the 50 Ω line. That is about 17.7 mm at 2.5 GHz. Drive both from the same bias line. Expected result: a deeper, flatter-bottomed stopband, which the 30–40 dB requirement in <code>plan.md</code> needs. Sweep the spacing from 0.8 to 1.2 × λg/4 at mid-band. The spacing is only exactly 90° at one frequency, so check depth at the band edges.</p>
+</div></div></div>
+
+<div class="card">
+<div class="grid">
+<svg viewBox="0 0 220 120" role="img" aria-label="Stub coupled through series varactor, terminated by second varactor">
+  <rect class="cu" x="5" y="80" width="210" height="12"/>
+  <rect class="var" x="103" y="64" width="14" height="10"/>
+  <rect class="cu" x="106" y="30" width="8" height="32"/>
+  <rect class="var" x="103" y="16" width="14" height="10"/>
+  <circle class="gnd" cx="110" cy="8" r="5"/>
+  <text class="lbl" x="122" y="72">Cc (coupling)</text>
+  <text class="lbl" x="122" y="24">Cf (frequency)</text>
+</svg>
+<div>
+<h3>D4 · Two-varactor: tunable frequency and bandwidth/on-off <span class="tag">stretch</span></h3>
+<p>Connect the resonator to the line through a series varactor <code>Cc</code> and terminate it with <code>Cf</code>. <code>Cf</code> mainly sets f0. <code>Cc</code> sets the coupling, which controls notch bandwidth and depth. Setting <code>Cc</code> to its minimum nearly removes the notch. That gives an <b>on/off</b> state that suits blocker-triggered operation. With a 2-D lookup table, the absolute bandwidth can stay roughly constant across the band. Plan HFSS as a 2-D Optimetrics sweep over (Cc, Cf). It needs two DAC channels and two bias networks.</p>
+<p class="muted">Background: Rebeiz and Hunter groups' tunable bandstop filters with controllable bandwidth. Do a literature check before citing a specific paper.</p>
+</div></div></div>
+
+<div class="card">
+<h3>D5 · Coarse plus fine range extension <span class="tag">optional</span></h3>
+<p>Varactors alone give roughly 1.5:1 in frequency. For the full 2–8 GHz goal, either keep the repo's switched-coupon approach (two SP4Ts, about 2.2 dB path loss), or PIN-switch extra stub or loop segments in D1/D2 for 2–3 discrete lengths, with the varactor filling the gaps. PIN switching costs less loss than two SP4Ts. However, it adds bias complexity and parasitics to the inactive segments.</p>
+</div>
+
+<h2>3. Scaling to the C-band radar use case (5.25–5.85 GHz)</h2>
+<p>That range is only 1.11:1, so one varactor-tuned resonator covers it without switching. Rough seeds: D1 stub about 4.6 mm with C ≈ 0.2–0.4 pF (repo bank 2), and a D2 loop about 2.5 mm square. Below about 0.3 pF, pad and package parasitics dominate, so a flip-chip or chip varactor (e.g. the MA46H120 class) is a better choice than SC-79 packages. λg/4 spacing for D3 is about 8 mm.</p>
+
+<h2>4. HFSS checklist for every design</h2>
+<table>
+<tr><th>Item</th><th>Setting</th></tr>
+<tr><td>Ports</td><td>Lumped or wave ports with ≥ 8 mm of feed before the resonator. Integration line from strip to ground.</td></tr>
+<tr><td>Varactor</td><td>Lumped RLC sheet over a 0.25 mm gap as a <b>series</b> R + L + C. Ideal C first, then parasitics.</td></tr>
+<tr><td>Tuning</td><td>Optimetrics parametric sweep on <code>C</code>, e.g. 0.2 → 2.0 pF in 8 steps. Overlay all S21 traces.</td></tr>
+<tr><td>Sweep</td><td>1.5–3.5 GHz interpolating, plus discrete 1–2 MHz around each minimum. Also check 1–12 GHz once for spurious notches.</td></tr>
+<tr><td>Convergence</td><td>Adaptive at the notch frequency. Repeat until f0 moves &lt; 1% and depth changes &lt; 1 dB.</td></tr>
+<tr><td>Metrics</td><td>f0 = argmin|S21|, S21(f0), −3 dB and −10 dB rejection width, passband IL and RL. Plot f0 vs C.</td></tr>
+<tr><td>Bias</td><td>After ideal results: a 100 kΩ bias resistor plus a quarter-wave or high-impedance bias line. Confirm it doesn't add a notch.</td></tr>
+</table>
+
+<h2>5. Recommended order</h2>
+<ol>
+  <li>Fix units and the 50 Ω feed, then validate D0 (about 1 session).</li>
+  <li>D1 with an ideal C sweep, then realistic parasitics. This produces the first f0-vs-C curve.</li>
+  <li>D2, compared against D1 on bandwidth and depth at equal f0.</li>
+  <li>D3 using whichever of D1/D2 wins, to meet the depth target.</li>
+  <li>D4 if time allows. It is the strongest demonstration for blocker-triggered on/off control.</li>
+</ol>
+</main>
+</body>
+</html>

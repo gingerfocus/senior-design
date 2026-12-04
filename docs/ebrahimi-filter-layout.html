@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ebrahimi dual-mode tunable bandstop filter — layout sketch</title>
+<style>
+  :root { --cu: #e8890c; --gnd: #b9bcc2; --win: #fbfbfa; --ink: var(--foreground, #222); }
+  body { font-family: var(--font-sans, system-ui, sans-serif); color: var(--ink); }
+  .wrap { max-width: 760px; }
+  h3 { margin: 18px 0 6px; font-size: 15px; }
+  p.note { font-size: 13px; color: var(--muted-foreground, #666); margin: 4px 0 10px; line-height: 1.45; }
+  svg { width: 100%; height: auto; display: block; }
+  svg text { font-family: var(--font-sans, system-ui, sans-serif); fill: var(--ink); }
+  .board text.in { fill: #222; }
+  table { border-collapse: collapse; font-size: 13px; width: 100%; margin-top: 6px; }
+  th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--border, #ddd); vertical-align: top; }
+  th { font-weight: 600; }
+  .sw { display: inline-block; width: 11px; height: 11px; border-radius: 2px; vertical-align: -1px; margin-right: 5px; border: 1px solid #0003; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h3>Top view (simplified from the paper's Fig. 3)</h3>
+<p class="note">
+  <span class="sw" style="background:var(--cu)"></span>top copper &nbsp;
+  <span class="sw" style="background:var(--gnd)"></span>bottom ground plane &nbsp;
+  <span class="sw" style="background:var(--win)"></span>ground removed (under the L1 meanders).
+  Units are mm on a 1.524&nbsp;mm Rogers RO4350 board (εr&nbsp;=&nbsp;3.48). It is roughly to scale; the D2 pads and bias parts are schematic.
+</p>
+
+<svg viewBox="-6 -9 59 50" class="board" aria-label="Microstrip filter top view">
+  <defs>
+    <!-- varactor pointing +x: anode at 0, cathode at 1.6 -->
+    <g id="var">
+      <line x1="-0.4" y1="0" x2="0.3" y2="0" stroke="#222" stroke-width="0.18"/>
+      <polygon points="0.3,-0.65 0.3,0.65 1.3,0" fill="#222"/>
+      <line x1="1.35" y1="-0.7" x2="1.35" y2="0.7" stroke="#222" stroke-width="0.22"/>
+      <line x1="1.35" y1="0" x2="2.0" y2="0" stroke="#222" stroke-width="0.18"/>
+    </g>
+    <!-- vertical resistor, 3 mm long, from y=0 to y=3 -->
+    <g id="res">
+      <polyline points="0,0 0,0.6 0.5,0.9 -0.5,1.3 0.5,1.7 -0.5,2.1 0.5,2.4 0,2.4 0,3" fill="none" stroke="#222" stroke-width="0.18"/>
+    </g>
+    <!-- vertical capacitor across a gap, centered at 0 -->
+    <g id="capv">
+      <rect x="-1.1" y="-0.5" width="2.2" height="1" fill="var(--win)"/>
+      <line x1="-1" y1="-0.3" x2="1" y2="-0.3" stroke="#222" stroke-width="0.25"/>
+      <line x1="-1" y1="0.3" x2="1" y2="0.3" stroke="#222" stroke-width="0.25"/>
+    </g>
+    <pattern id="hatch" width="0.8" height="0.8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="0.8" height="0.8" fill="#8e939b"/>
+      <line x1="0" y1="0" x2="0" y2="0.8" stroke="#5f646c" stroke-width="0.3"/>
+    </pattern>
+
+    <!-- left half of the top metal; the right half is its mirror image -->
+    <g id="half">
+      <!-- L1 meander, w1 = 0.8 mm -->
+      <polyline points="6,18.4 6,6.5 10.2,6.5 10.2,13.6 14.4,13.6 14.4,6.5 18.6,6.5 18.6,11 20.1,11"
+                fill="none" stroke="var(--cu)" stroke-width="0.8" stroke-linejoin="miter"/>
+      <!-- CC coupling capacitor between meander and through-line -->
+      <use href="#capv" x="6" y="18.9"/>
+      <!-- V1 bias feed through Rbias -->
+      <line x1="16.5" y1="6.5" x2="16.5" y2="4.2" stroke="var(--cu)" stroke-width="0.8"/>
+      <use href="#res" x="16.5" y="1.2"/>
+      <line x1="16.5" y1="1.2" x2="16.5" y2="-4.4" stroke="var(--cu)" stroke-width="0.8"/>
+      <circle cx="16.5" cy="-4.9" r="0.45" fill="none" stroke="#222" stroke-width="0.18"/>
+      <!-- D1 varactor: meander end -> grounded center pad (Ca) -->
+      <use href="#var" x="21.4" y="11" transform="rotate(180 21.4 11)"/>
+      <!-- DC block then pad for D2 -->
+      <line x1="20.1" y1="11" x2="20.1" y2="12.6" stroke="var(--cu)" stroke-width="0.8"/>
+      <use href="#capv" x="20.1" y="13.1"/>
+      <rect x="19.2" y="13.6" width="1.8" height="3" fill="var(--cu)"/>
+      <!-- D2 varactor: pad -> common V2 pad (half of Cb) -->
+      <use href="#var" x="21" y="15.2"/>
+      <!-- DC return to a grounding via -->
+      <use href="#res" x="20.1" y="16.6"/>
+      <rect x="18.6" y="19.6" width="3" height="2.6" fill="var(--cu)"/>
+      <circle cx="20.1" cy="20.9" r="0.6" fill="#111"/>
+    </g>
+  </defs>
+
+  <!-- board / bottom ground -->
+  <rect x="0" y="0" width="47" height="36" fill="var(--gnd)" stroke="#888" stroke-width="0.15"/>
+  <!-- ground cut-outs under the meanders: l2 = 20, l1 = 14.4 -->
+  <rect x="3.1" y="4" width="20" height="14.4" fill="var(--win)"/>
+  <rect x="23.9" y="4" width="20" height="14.4" fill="var(--win)"/>
+  <!-- LM: t = 0.8 mm ground trace between the cut-outs -->
+  <rect x="23.1" y="4" width="0.8" height="14.4" fill="url(#hatch)"/>
+
+  <!-- 50 ohm through line with lambda/4 section, w = 3.5 mm -->
+  <polyline points="0,21.35 7.6,21.35 7.6,29.2 10.2,31.8 36.8,31.8 39.4,29.2 39.4,21.35 47,21.35"
+            fill="none" stroke="var(--cu)" stroke-width="3.5" stroke-linejoin="miter"/>
+
+  <use href="#half"/>
+  <use href="#half" transform="translate(47 0) scale(-1 1)"/>
+
+  <!-- center pad with via down to LM -->
+  <rect x="21.4" y="8.4" width="4.2" height="3.4" fill="var(--cu)"/>
+  <circle cx="23.5" cy="10.1" r="0.7" fill="#111"/>
+  <!-- common V2 pad -->
+  <rect x="22.9" y="14.1" width="1.2" height="2.2" fill="var(--cu)"/>
+  <use href="#res" x="23.5" y="16.3"/>
+  <line x1="23.5" y1="19.3" x2="23.5" y2="23.5" stroke="var(--cu)" stroke-width="0.6"/>
+  <circle cx="23.5" cy="24" r="0.45" fill="none" stroke="#222" stroke-width="0.18"/>
+
+  <!-- in-board labels -->
+  <text class="in" x="1" y="20.6" font-size="1.5" font-weight="600">Port 1</text>
+  <text class="in" x="46" y="20.6" font-size="1.5" font-weight="600" text-anchor="end">Port 2</text>
+  <text class="in" x="23.5" y="35" font-size="1.4" text-anchor="middle">λ/4 microstrip inverter (50 Ω, w = 3.5)</text>
+  <text class="in" x="8.2" y="3.2" font-size="1.4" text-anchor="middle">L1 meander</text>
+  <text class="in" x="38.8" y="3.2" font-size="1.4" text-anchor="middle">L1 meander</text>
+  <text class="in" x="7.4" y="19.4" font-size="1.2">CC</text>
+  <text class="in" x="39.6" y="19.4" font-size="1.2" text-anchor="end">CC</text>
+  <text class="in" x="21.6" y="7.8" font-size="1.2" text-anchor="end">D1</text>
+  <text class="in" x="25.4" y="7.8" font-size="1.2">D1</text>
+  <text class="in" x="22.6" y="13.7" font-size="1.1" text-anchor="end">D2</text>
+  <text class="in" x="24.4" y="13.7" font-size="1.1">D2</text>
+  <text class="in" x="23.5" y="26" font-size="1.3" text-anchor="middle">V2</text>
+  <text x="15.6" y="-4.4" font-size="1.3" text-anchor="end">V1</text>
+  <text x="31.4" y="-4.4" font-size="1.3">V1</text>
+
+  <!-- LM callout -->
+  <line x1="23.5" y1="4.6" x2="23.5" y2="-7" stroke="currentColor" stroke-width="0.12" style="stroke:var(--ink)"/>
+  <text x="23.5" y="-7.6" font-size="1.25" text-anchor="middle">LM: 0.8 mm trace in the ground plane</text>
+
+  <!-- dimensions -->
+  <g style="stroke:var(--ink)" stroke-width="0.12">
+    <line x1="3.1" y1="39" x2="23.1" y2="39"/>
+    <line x1="3.1" y1="38.3" x2="3.1" y2="39.7"/><line x1="23.1" y1="38.3" x2="23.1" y2="39.7"/>
+    <line x1="-2.5" y1="4" x2="-2.5" y2="18.4"/>
+    <line x1="-3.2" y1="4" x2="-1.8" y2="4"/><line x1="-3.2" y1="18.4" x2="-1.8" y2="18.4"/>
+  </g>
+  <text x="13.1" y="40.9" font-size="1.3" text-anchor="middle">l2 = 20 (each cut-out)</text>
+  <text x="-3.3" y="11.2" font-size="1.3" text-anchor="middle" transform="rotate(-90 -3.3 11.2)">l1 = 14.4</text>
+</svg>
+
+<h3>How the board maps to the circuit</h3>
+<table>
+  <tr><th>Layout part</th><th>Circuit element</th><th>Role</th></tr>
+  <tr><td>Thin meanders (w1 = 0.8 mm) over removed ground</td><td>L1 ≈ 27 nH, one per resonator</td><td>Resonator inductance; removing the ground raises it</td></tr>
+  <tr><td>Ground-plane strip between the cut-outs (t = 0.8 mm)</td><td>LM ≈ 3.1 nH</td><td>Shared inductance that inductively couples the two resonators</td></tr>
+  <tr><td>D1 varactors to the center pad (via to LM)</td><td>Ca, set by V1</td><td>Mainly sets the notch center frequency</td></tr>
+  <tr><td>Back-to-back D2 pair</td><td>Cb, set by V2</td><td>Capacitive coupling between the resonators; sets rejection depth</td></tr>
+  <tr><td>CC chip capacitors</td><td>CC = 2.2 pF</td><td>Couple each resonator onto the through-line</td></tr>
+  <tr><td>U-shaped 3.5 mm line</td><td>90°, 50 Ω line</td><td>λ/4 impedance inverter between the two resonators</td></tr>
+</table>
+<p class="note">Varactors are Infineon BB837 parts. Bias goes through 10 kΩ resistors and 100 pF DC blocks. The measured notch tunes continuously from 0.66 to 0.99 GHz with about 18% fractional bandwidth and roughly 27 dB rejection. Source: Ebrahimi et al., IEEE MWCL 28(5), 2018, <a href="https://arxiv.org/abs/1805.03783">arXiv:1805.03783</a>.</p>
+</div>
+</body>
+</html>

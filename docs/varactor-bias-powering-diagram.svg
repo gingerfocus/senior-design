@@ -1,0 +1,317 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 640" width="100%" height="100%" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+  <defs>
+    <!-- Gradients -->
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="digital-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+    <linearGradient id="analog-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c2d12"/>
+      <stop offset="100%" stop-color="#431407"/>
+    </linearGradient>
+    <linearGradient id="choke-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#064e3b"/>
+      <stop offset="100%" stop-color="#022c22"/>
+    </linearGradient>
+    <linearGradient id="cone-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#581c87"/>
+      <stop offset="100%" stop-color="#3b0764"/>
+    </linearGradient>
+    <linearGradient id="rf-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#831843"/>
+      <stop offset="100%" stop-color="#500724"/>
+    </linearGradient>
+    <linearGradient id="cone-shape-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c084fc"/>
+      <stop offset="100%" stop-color="#7e22ce"/>
+    </linearGradient>
+
+    <!-- Markers -->
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f43f5e"/>
+    </marker>
+
+    <!-- Filter shadow -->
+    <filter id="box-shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="1020" height="640" rx="16" fill="url(#bg-grad)"/>
+
+  <!-- Outer Board Title Banner -->
+  <g transform="translate(30, 24)">
+    <text x="0" y="20" font-size="20" font-weight="700" fill="#f8fafc">DC Bias &amp; Crosstalk Elimination Powering Architecture</text>
+    <text x="0" y="40" font-size="12" fill="#94a3b8">2–8 GHz Switched-Bank Notch Filter | Rogers RO4350B | Anti-Series Varactor Bias Network</text>
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- DOMAIN 1: DIGITAL CONTROL & HIGH-VOLTAGE GENERATION                       -->
+  <!-- ========================================================================= -->
+  <g transform="translate(30, 85)">
+    <!-- Group Container Box -->
+    <rect width="210" height="425" rx="12" fill="url(#digital-grad)" stroke="#2563eb" stroke-width="1.5" filter="url(#box-shadow)"/>
+    <rect width="210" height="30" rx="12" fill="#1e40af" fill-opacity="0.5"/>
+    <text x="14" y="20" font-size="12" font-weight="700" fill="#bfdbfe" letter-spacing="0.5">1. DIGITAL &amp; HV BIAS</text>
+
+    <!-- ESP32 Controller Box -->
+    <rect x="18" y="45" width="174" height="85" rx="8" fill="#0f172a" stroke="#3b82f6" stroke-width="1.2"/>
+    <text x="28" y="68" font-size="13" font-weight="700" fill="#60a5fa">ESP32 Controller</text>
+    <text x="28" y="86" font-size="10" fill="#94a3b8">• Blocker Frequency Tracker</text>
+    <text x="28" y="101" font-size="10" fill="#94a3b8">• 4-Bank Switch Control (GPIO)</text>
+    <text x="28" y="116" font-size="10" fill="#94a3b8">• 16-bit SPI DAC Bus</text>
+
+    <!-- Boost Converter Box -->
+    <rect x="18" y="145" width="174" height="70" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
+    <text x="28" y="168" font-size="12" font-weight="700" fill="#fbbf24">Ultra-Low-Noise HV Boost</text>
+    <text x="28" y="186" font-size="10" fill="#94a3b8">+3.3V → +28V Clean Rail</text>
+    <text x="28" y="201" font-size="10" fill="#94a3b8">&lt; 1 mV_RMS Ripple / Linear Post-Reg</text>
+
+    <!-- Multi-Channel DAC Box -->
+    <rect x="18" y="230" width="174" height="90" rx="8" fill="#0f172a" stroke="#3b82f6" stroke-width="1.2"/>
+    <text x="28" y="253" font-size="13" font-weight="700" fill="#60a5fa">Precision 16-Bit DAC</text>
+    <text x="28" y="271" font-size="10" fill="#94a3b8">(e.g. AD5684 / DAC8564)</text>
+    <text x="28" y="288" font-size="10" fill="#cbd5e1">Output: 0 to 2.5V (Tuning Code)</text>
+    <text x="28" y="303" font-size="10" fill="#94a3b8">SPI bus with clock gating</text>
+
+    <!-- Cross-bank Isolation Note -->
+    <rect x="18" y="335" width="174" height="72" rx="6" fill="#172554" stroke="#1d4ed8" stroke-dasharray="3,3"/>
+    <text x="28" y="355" font-size="10" font-weight="700" fill="#93c5fd">Star-Routed Bus</text>
+    <text x="28" y="372" font-size="9.5" fill="#bfdbfe">Independent analog feeds</text>
+    <text x="28" y="387" font-size="9.5" fill="#bfdbfe">to Banks 0, 1, 2, 3</text>
+    <text x="28" y="401" font-size="9" fill="#60a5fa">Eliminates shared copper</text>
+  </g>
+
+  <!-- Connection: Digital to Analog -->
+  <path d="M 240 320 L 270 320" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text x="244" y="312" font-size="9" fill="#38bdf8" font-weight="600">V_dac</text>
+
+  <path d="M 210 180 L 255 180 L 255 240 L 270 240" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-amber)"/>
+  <text x="216" y="174" font-size="9" fill="#fbbf24">+28V Rail</text>
+
+  <!-- ========================================================================= -->
+  <!-- DOMAIN 2: ANALOG SCALING & BUFFERING (PER-BANK DRIVER)                    -->
+  <!-- ========================================================================= -->
+  <g transform="translate(270, 85)">
+    <!-- Container Box -->
+    <rect width="180" height="425" rx="12" fill="url(#analog-grad)" stroke="#ea580c" stroke-width="1.5" filter="url(#box-shadow)"/>
+    <rect width="180" height="30" rx="12" fill="#9a3412" fill-opacity="0.5"/>
+    <text x="14" y="20" font-size="12" font-weight="700" fill="#fed7aa" letter-spacing="0.5">2. PER-BANK DRIVER</text>
+
+    <!-- Op-Amp Symbol & Gain Stage -->
+    <rect x="15" y="45" width="150" height="150" rx="8" fill="#1c1917" stroke="#f97316" stroke-width="1.2"/>
+    <text x="24" y="68" font-size="12" font-weight="700" fill="#fdba74">HV Scaling Amp (10x)</text>
+    <text x="24" y="85" font-size="10" fill="#cbd5e1">Rail-to-Rail OPA4197</text>
+
+    <!-- Op-Amp Graphic -->
+    <polygon points="40,110 40,160 85,135" fill="#292524" stroke="#fb923c" stroke-width="1.5"/>
+    <text x="44" y="125" font-size="11" fill="#fed7aa">+</text>
+    <text x="44" y="152" font-size="11" fill="#fed7aa">−</text>
+    <line x1="85" y1="135" x2="135" y2="135" stroke="#fb923c" stroke-width="1.5" marker-end="url(#arrow-amber)"/>
+    <text x="24" y="180" font-size="10" fill="#fdba74">V_tune: 0V → 24.5V</text>
+
+    <!-- Low-Pass Active Filter Box -->
+    <rect x="15" y="210" width="150" height="95" rx="8" fill="#1c1917" stroke="#ea580c" stroke-width="1.2"/>
+    <text x="24" y="233" font-size="11" font-weight="700" fill="#fdba74">Low-Noise RC Filter</text>
+    <text x="24" y="252" font-size="10" fill="#94a3b8">R_filt = 100 Ω</text>
+    <text x="24" y="268" font-size="10" fill="#94a3b8">C_filt = 1 µF ∥ 100 nF</text>
+    <text x="24" y="288" font-size="9.5" fill="#38bdf8">Cutoff fc ≈ 1.6 kHz</text>
+
+    <!-- Star Isolation Diagram Note -->
+    <rect x="15" y="320" width="150" height="85" rx="6" fill="#431407" stroke="#c2410c" stroke-dasharray="3,3"/>
+    <text x="22" y="340" font-size="10" font-weight="700" fill="#ffedd5">Inter-Bank Isolation</text>
+    <text x="22" y="358" font-size="9.5" fill="#fdba74">• 4 Dedicated Op-Amps</text>
+    <text x="22" y="373" font-size="9.5" fill="#fdba74">• Channel Separation &gt;80 dB</text>
+    <text x="22" y="388" font-size="9.5" fill="#fdba74">• Prevents shared sneak-paths</text>
+  </g>
+
+  <!-- Connection: Analog to Choke / Decoupling -->
+  <path d="M 450 135 L 480 135" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrow-amber)"/>
+  <text x="452" y="127" font-size="9" fill="#fbbf24" font-weight="600">+V_bias</text>
+
+  <!-- ========================================================================= -->
+  <!-- DOMAIN 3: MULTI-STAGE RF CHOKE & DECOUPLING LADDER                       -->
+  <!-- ========================================================================= -->
+  <g transform="translate(480, 85)">
+    <!-- Container Box -->
+    <rect width="170" height="425" rx="12" fill="url(#choke-grad)" stroke="#10b981" stroke-width="1.5" filter="url(#box-shadow)"/>
+    <rect width="170" height="30" rx="12" fill="#065f46" fill-opacity="0.5"/>
+    <text x="14" y="20" font-size="12" font-weight="700" fill="#a7f3d0" letter-spacing="0.5">3. CHOKES &amp; LADDER</text>
+
+    <!-- Series Isolation Resistor -->
+    <rect x="15" y="45" width="140" height="65" rx="8" fill="#022c22" stroke="#34d399" stroke-width="1.2"/>
+    <text x="24" y="68" font-size="11" font-weight="700" fill="#6ee7b7">Series Resistor R_bias</text>
+    <text x="24" y="85" font-size="10" fill="#e2e8f0">10 kΩ – 100 kΩ (0402)</text>
+    <text x="24" y="100" font-size="9" fill="#a7f3d0">• Drops &lt;0.1 mV (I_leak &lt; 10nA)</text>
+
+    <!-- Conical RF Choke -->
+    <rect x="15" y="125" width="140" height="110" rx="8" fill="#022c22" stroke="#10b981" stroke-width="1.2"/>
+    <text x="24" y="148" font-size="11" font-weight="700" fill="#6ee7b7">Broadband RF Choke</text>
+    <text x="24" y="165" font-size="10" fill="#cbd5e1">Microwave Conical Inductor</text>
+    <!-- Conical Coil Graphic -->
+    <path d="M 40 185 Q 50 175 60 185 T 80 185 T 100 185 T 120 185" fill="none" stroke="#34d399" stroke-width="2"/>
+    <text x="24" y="208" font-size="9.5" fill="#a7f3d0">Piconics CC / Coilcraft</text>
+    <text x="24" y="223" font-size="9" fill="#6ee7b7">|Z| &gt; 500 Ω over 2–8 GHz</text>
+
+    <!-- Decoupling Shunt Capacitors -->
+    <rect x="15" y="245" width="140" height="115" rx="8" fill="#022c22" stroke="#34d399" stroke-width="1.2"/>
+    <text x="24" y="268" font-size="11" font-weight="700" fill="#6ee7b7">Multi-Tier Bypass Ladder</text>
+    <text x="24" y="288" font-size="9.5" fill="#cbd5e1">• C1: 10 pF ATC 600S (GHz RF)</text>
+    <text x="24" y="306" font-size="9.5" fill="#cbd5e1">• C2: 100 pF 0402 (100 MHz)</text>
+    <text x="24" y="324" font-size="9.5" fill="#cbd5e1">• C3: 10 nF 0402 (10 MHz)</text>
+    <text x="24" y="342" font-size="9.5" fill="#cbd5e1">• C4: 1 µF Feedthrough (DC)</text>
+
+    <!-- Rejection Summary Tag -->
+    <rect x="15" y="370" width="140" height="35" rx="6" fill="#064e3b" stroke="#059669"/>
+    <text x="22" y="392" font-size="10" font-weight="700" fill="#a7f3d0">RF-to-Bias: &gt; 40 dB Rej.</text>
+  </g>
+
+  <!-- Connection: Choke to Planar Cones -->
+  <path d="M 650 175 L 680 175" stroke="#10b981" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="652" y="167" font-size="9" fill="#34d399" font-weight="600">DC In</text>
+
+  <!-- ========================================================================= -->
+  <!-- DOMAIN 4: PLANAR MICROSTRIP RADIAL "CONE" STUB & INVERTER                -->
+  <!-- ========================================================================= -->
+  <g transform="translate(680, 85)">
+    <!-- Container Box -->
+    <rect width="150" height="425" rx="12" fill="url(#cone-grad)" stroke="#a855f7" stroke-width="1.5" filter="url(#box-shadow)"/>
+    <rect width="150" height="30" rx="12" fill="#7e22ce" fill-opacity="0.5"/>
+    <text x="14" y="20" font-size="12" font-weight="700" fill="#f3e8ff" letter-spacing="0.5">4. RADIAL CONE</text>
+
+    <!-- Radial Cone Graphic Representation -->
+    <g transform="translate(25, 45)">
+      <!-- Fan Sector Outline -->
+      <path d="M 50 100 L 15 20 A 45 45 0 0 1 85 20 Z" fill="url(#cone-shape-grad)" stroke="#d8b4fe" stroke-width="1.5"/>
+      <circle cx="50" cy="100" r="4" fill="#f8fafc"/>
+      <text x="50" y="118" font-size="9.5" font-weight="700" fill="#e9d5ff" text-anchor="middle">Apex (Vertex)</text>
+      <text x="50" y="130" font-size="8.5" fill="#c084fc" text-anchor="middle">Virtual RF Short</text>
+      <text x="50" y="142" font-size="8.5" fill="#f3e8ff" text-anchor="middle">(Z_stub ≈ 0 Ω)</text>
+
+      <text x="50" y="12" font-size="9.5" font-weight="700" fill="#f3e8ff" text-anchor="middle">Flare α = 60°</text>
+      <text x="50" y="-2" font-size="8.5" fill="#d8b4fe" text-anchor="middle">r_o ≈ λ_g / 4</text>
+    </g>
+
+    <!-- Inverter Quarter-Wave Line -->
+    <rect x="15" y="205" width="120" height="120" rx="8" fill="#2e1065" stroke="#9333ea" stroke-width="1.2"/>
+    <text x="22" y="228" font-size="11" font-weight="700" fill="#d8b4fe">λ_g / 4 Transformer</text>
+    <line x1="75" y1="238" x2="75" y2="280" stroke="#c084fc" stroke-width="3" stroke-linecap="round"/>
+    <text x="22" y="295" font-size="9" fill="#e9d5ff">High-Z: W = 0.35 mm</text>
+    <text x="22" y="308" font-size="9" fill="#cbd5e1">Z_0,hi ≈ 91 Ω on RO4350B</text>
+    <text x="22" y="321" font-size="8.5" fill="#38bdf8">Length l = λ_g / 4</text>
+
+    <!-- Impedance Inversion Formula Note -->
+    <rect x="15" y="335" width="120" height="70" rx="6" fill="#3b0764" stroke="#a855f7" stroke-dasharray="3,3"/>
+    <text x="22" y="355" font-size="9.5" font-weight="700" fill="#f3e8ff">Impedance Inversion</text>
+    <text x="22" y="372" font-size="9" fill="#d8b4fe">Z_in = Z_0,hi² / Z_stub</text>
+    <text x="22" y="388" font-size="9" font-weight="700" fill="#38bdf8">→ Z_in → ∞ (Open)</text>
+  </g>
+
+  <!-- Connection: Cone to Varactor Node -->
+  <path d="M 830 380 L 860 380" stroke="#c084fc" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="832" y="372" font-size="8.5" fill="#e9d5ff" font-weight="600">Z_in ≈ ∞</text>
+
+  <!-- ========================================================================= -->
+  <!-- DOMAIN 5: RF VARACTOR TUNING CELL (ANTI-SERIES CELL)                      -->
+  <!-- ========================================================================= -->
+  <g transform="translate(860, 85)">
+    <!-- Container Box -->
+    <rect width="130" height="425" rx="12" fill="url(#rf-grad)" stroke="#f43f5e" stroke-width="1.5" filter="url(#box-shadow)"/>
+    <rect width="130" height="30" rx="12" fill="#9f1239" fill-opacity="0.5"/>
+    <text x="10" y="20" font-size="11" font-weight="700" fill="#fecdd3" letter-spacing="0.5">5. VARACTOR CELL</text>
+
+    <!-- RF Main Through Line -->
+    <rect x="10" y="45" width="110" height="50" rx="6" fill="#4c0519" stroke="#fb7185" stroke-width="1.2"/>
+    <text x="16" y="65" font-size="10" font-weight="700" fill="#ffe4e6">50 Ω RF Line</text>
+    <text x="16" y="82" font-size="8.5" fill="#fda4af">With DC Blocks</text>
+
+    <!-- Anti-Series Diodes Box -->
+    <rect x="10" y="105" width="110" height="235" rx="8" fill="#2a0614" stroke="#f43f5e" stroke-width="1.2"/>
+    <text x="16" y="125" font-size="10.5" font-weight="700" fill="#fda4af">Anti-Series Pair</text>
+
+    <!-- Diode 1 (D1) -->
+    <g transform="translate(65, 145)">
+      <line x1="0" y1="-10" x2="0" y2="10" stroke="#fb7185" stroke-width="1.5"/>
+      <polygon points="-10,-5 10,-5 0,10" fill="#e11d48" stroke="#ffe4e6" stroke-width="1"/>
+      <line x1="-10" y1="10" x2="10" y2="10" stroke="#ffe4e6" stroke-width="1.5"/>
+      <text x="14" y="6" font-size="9" fill="#fda4af">D1</text>
+    </g>
+
+    <!-- Center Node (Cathodes) -->
+    <circle cx="65" cy="180" r="5" fill="#38bdf8"/>
+    <text x="16" y="200" font-size="9" font-weight="700" fill="#38bdf8">Center Cathodes</text>
+    <text x="16" y="213" font-size="8" fill="#cbd5e1">(RF Floating / +V_b)</text>
+
+    <!-- Diode 2 (D2) -->
+    <g transform="translate(65, 245)">
+      <line x1="-10" y1="-10" x2="10" y2="-10" stroke="#ffe4e6" stroke-width="1.5"/>
+      <polygon points="-10,5 10,5 0,-10" fill="#e11d48" stroke="#ffe4e6" stroke-width="1"/>
+      <line x1="0" y1="-10" x2="0" y2="10" stroke="#fb7185" stroke-width="1.5"/>
+      <text x="14" y="2" font-size="9" fill="#fda4af">D2</text>
+    </g>
+
+    <!-- Ground Via Symbol -->
+    <g transform="translate(65, 280)">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#94a3b8" stroke-width="2"/>
+      <line x1="-12" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="2"/>
+      <line x1="-8" y1="16" x2="8" y2="16" stroke="#94a3b8" stroke-width="1.5"/>
+      <line x1="-4" y1="20" x2="4" y2="20" stroke="#94a3b8" stroke-width="1"/>
+      <text x="-25" y="32" font-size="8.5" fill="#94a3b8">RF/DC Ground</text>
+    </g>
+
+    <!-- C_eff Formula Note -->
+    <rect x="10" y="350" width="110" height="55" rx="6" fill="#4c0519" stroke="#f43f5e" stroke-dasharray="3,3"/>
+    <text x="16" y="370" font-size="9" font-weight="700" fill="#ffe4e6">C_eff ≈ C_j / 2</text>
+    <text x="16" y="386" font-size="8" fill="#fda4af">0.85 pF → 0.20 pF</text>
+    <text x="16" y="398" font-size="8" fill="#fecdd3">Even-order IMD canc.</text>
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- BOTTOM SUMMARY STRIP: SHIELDING, STACKUP & VERIFICATION                  -->
+  <!-- ========================================================================= -->
+  <g transform="translate(30, 525)">
+    <rect width="960" height="90" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
+
+    <!-- Key Performance Specs Box -->
+    <g transform="translate(20, 16)">
+      <text x="0" y="16" font-size="11" font-weight="700" fill="#38bdf8">ISOLATION METRICS</text>
+      <text x="0" y="36" font-size="10" fill="#cbd5e1">• RF-to-Bias Rejection: <tspan fill="#4ade80" font-weight="600">S31 ≤ −40 dB</tspan></text>
+      <text x="0" y="54" font-size="10" fill="#cbd5e1">• Inter-Bank Bias Crosstalk: <tspan fill="#4ade80" font-weight="600">S43 ≤ −60 dB</tspan></text>
+    </g>
+
+    <!-- PCB Stackup Details -->
+    <g transform="translate(260, 16)">
+      <text x="0" y="16" font-size="11" font-weight="700" fill="#fbbf24">SUBSTRATE &amp; ROUTING</text>
+      <text x="0" y="36" font-size="10" fill="#cbd5e1">• Rogers RO4350B (h = 0.508 mm, εr = 3.66)</text>
+      <text x="0" y="54" font-size="10" fill="#cbd5e1">• DC Bias: Stripline Layer 3 (sandwiched GND)</text>
+    </g>
+
+    <!-- Shielding & Cavity Box -->
+    <g transform="translate(560, 16)">
+      <text x="0" y="16" font-size="11" font-weight="700" fill="#c084fc">SHIELDING &amp; ENCLOSURE</text>
+      <text x="0" y="36" font-size="10" fill="#cbd5e1">• Via Fences: pitch s ≤ 1.5 mm (λ_g / 15 at 8 GHz)</text>
+      <text x="0" y="54" font-size="10" fill="#cbd5e1">• Compartmentalized milled aluminum cavities</text>
+    </g>
+
+    <!-- Dynamic Tuning Settling -->
+    <g transform="translate(800, 16)">
+      <text x="0" y="16" font-size="11" font-weight="700" fill="#f43f5e">TUNING SPEED</text>
+      <text x="0" y="36" font-size="10" fill="#cbd5e1">• τ = R_bias · C_v ≈ 10 ns</text>
+      <text x="0" y="54" font-size="10" fill="#cbd5e1">• Fast blocker tracking &lt; 1 µs</text>
+    </g>
+  </g>
+</svg>

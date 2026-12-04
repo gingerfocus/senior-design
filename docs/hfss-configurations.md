@@ -1,12 +1,13 @@
-# Three HFSS candidate configurations for a variable 2–8 GHz notch
+# Candidate configurations for a variable 2–8 GHz notch
 
-These are parameterized **starting models**, not simulated designs or established 2–8 GHz products. The intended quantity is the frequency of a selectable transmission minimum, `f0 = argmin |S21|`, rather than the union of frequencies attenuated by a broad stopband. All dimensions below are engineering seeds unless explicitly attributed to a paper. No HFSS project or S-parameter result is included.
+These are parameterized **starting models** screened in `openEMS` 3D FDTD before full HFSS modeling. The intended quantity is the frequency of a selectable transmission minimum, `f0 = argmin |S21|`, rather than the union of frequencies attenuated by a broad stopband. All dimensions below are engineering seeds unless explicitly attributed to a paper.
 
-| Candidate | RF mechanism | Best reason to test | Principal concern |
+| Design | RF mechanism | Status | Principal finding / concern |
 |---|---|---|---|
-| A | Direct shunt capacitively terminated stub | Simple analytic tuning seed | Bandwidth and termination parasitics |
-| B | Side-coupled split-ring resonance | Potentially narrower notch | Coupling depth and capacitance floor |
-| C | Varactor-loaded defected ground | Strong return-path coupling | Broad rejection and radiation |
+| **Split-Ring Resonator** (`sim/designs/split-ring-resonator`) | Side-coupled varactor-loaded split ring (formerly Candidate B) | **Active** | Achieves narrow `0.2–1.7%` FBW; seed rings need ~0.65× scaling and tighter/dual-ring coupling to exceed 20 dB depth |
+| **Interdigital Notch** (`sim/designs/interdigital-notch`) | Scaled meandered interdigital resonator with bottom DC-block cap and top-right varactor (formerly Circuit B) | **Active** | Compact (`4.41 × 3.57 mm` on Isola FR408, `εr = 3.65`); cleanly tunes **2.20–2.81 GHz** (centered at 2.50 GHz) with `C_var = 0.48–0.94 pF` and `26–35 dB` depth |
+| ~~Candidate A~~ | Directly connected capacitively terminated shunt stub | **Removed (does not fit use case)** | `openEMS` 3D FDTD showed `33–57%` −3 dB FBW (far too broadband for narrow-notch filtering) plus Bank 0's 2nd harmonic entering the passband at `7.96 GHz` |
+| ~~Candidate C~~ | Varactor-loaded transverse dumbbell DGS | **Removed (does not fit use case)** | `openEMS` 3D FDTD showed `20–120%` −3 dB FBW (broadband stopband) plus ground-plane radiation and enclosure-spacing sensitivity |
 
 ## Common architecture and range assumption
 
@@ -47,28 +48,12 @@ The firmware supplies a DAC command and bank address. Use an external low-noise 
 
 For HFSS diode gaps, use rectangular lumped RLC sheets and current-flow lines across the gap. [Ansys lumped RLC instructions](https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v252/en/Subsystems/HFSS/Content/HFSS/AssigningLumpedRLCBoundaries.htm) support series/parallel representation; version behavior differs. Ensure `Rs + jωLs + 1/(jωCeff)` is modeled as a **series** impedance. If the installed dialog only supports parallel RLC, use adjacent individual sheets for R, L, C or circuit co-simulation. Put pad `Cp` in parallel separately. Never enter all three values into a parallel-only boundary and call it a series diode model.
 
-## A. Directly connected capacitively terminated shunt stub bank
+## Rejected candidates (removed)
 
-**Why test:** simplest model for understanding center tuning and comparing theory to HFSS. Expect strong rejection with adequate coupling, but bandwidth and passband matching can vary substantially. This is a single-pole transmission-line candidate rather than a reproduction of a published geometry.
+* **Candidate A (directly connected capacitively terminated shunt stub):** Removed — does not work for this narrow-notch use case. Full-wave `openEMS` screening across all 4 banks (`Ceff = 0.20–0.85 pF`) produced `33.1–56.6%` −3 dB fractional bandwidth (far above the `≤10%` narrow-notch target) and a Bank 0 second harmonic entering the 2–8 GHz passband at `7.96 GHz`.
+* **Candidate C (varactor-loaded transverse dumbbell DGS):** Removed — does not work for this narrow-notch use case. Full-wave `openEMS` screening across all 4 banks produced `20.3–120.1%` −3 dB fractional bandwidth (an overly broad stopband) along with ground-plane radiation and enclosure-spacing sensitivity.
 
-Each coupon has a 32 mm-long straight 50 Ω through line centered at y=0 on a 32×34 mm board. At x=16 mm, attach a 0.35 mm-wide perpendicular stub extending toward +y. Terminate its far end with the anti-series varactor pair to a grounded top pad, then a 0.30 mm-diameter ground via through the substrate. Start ground pad diameter 0.8 mm, device gap 0.25 mm, and include the via/pad in HFSS. Count stub length from through-line center to the RF terminal; tune that length once pad geometry is included. Add a 100 kΩ reference resistor from the through-line/stub node to ground so the outer varactor terminal has a defined DC potential even with DC-blocked ports.
-
-Ignoring parasitics, the line input becomes a shunt short when
-
-`Zr tan(2π f L sqrt(εeff)/c) = 1/(2π f Ceff)`.
-
-Using `Zr=90 Ω`, `εeff=2.6`, and `Ceff,min=0.20 pF` gives the following first-pass lengths. These deliberately use a capacitively shortened line, not a bare quarter-wave approximation.
-
-| Bank | Stub L (mm) | Ceff at target low edge (pF) | Ceff at high edge (pF) |
-|---|---:|---:|---:|
-| 0 | 12.27 | 0.810 | 0.200 |
-| 1 | 7.46 | 0.680 | 0.200 |
-| 2 | 4.58 | 0.554 | 0.200 |
-| 3 | 3.09 | 0.407 | 0.200 |
-
-Sweep L ±20%, trace width 0.25–0.50 mm, and termination parasitics. If one stub has insufficient rejection, add a second identical shunt stub at a second x position and sweep their spacing; do not assume the two-notch interaction preserves the original bandwidth. Main risk: actual pad capacitance and grounded termination inductance prevent the optimistic high endpoint.
-
-## B. Side-coupled varactor-loaded split-ring resonator bank
+## Active design 1: Side-coupled varactor-loaded split-ring resonator (`sim/designs/split-ring-resonator`)
 
 **Why test:** a potentially narrower notch with independently adjustable feed coupling; useful when preserving nearby frequencies matters. A measured precedent is [Kim et al., compact SRR/varactor stopband filters](https://www.sciencedirect.com/science/article/abs/pii/S1434841112000490), which reports a 19.8% tuning range near 4 GHz. That result motivates the topology; it does **not** validate this design's per-bank intervals or 4:1 aggregate range.
 
@@ -76,15 +61,13 @@ Use a 36×26 mm coupon and 36 mm-long through line centered at y=0. Place one re
 
 These square sizes are seeds, not calculated resonances. Sweep outer side 0.7–1.3× the seed, coupling gap 0.10–0.60 mm, and Ceff 0.20–0.85 pF. Extract the first useful resonance and fit `f0(C)` rather than relying on a bare half-wave perimeter. If the first notch is too shallow, simulate a symmetric second ring on −y or two longitudinal stages, then re-evaluate width and spurious modes. Ring inductance, split-pad capacitance, and coupling must be fitted together. Main risks: shallow notch at low capacitance, bias-wire loading, frequency splitting for multiple rings, and insufficient tuning overlap.
 
-## C. Varactor-loaded dumbbell defected-ground resonator bank
+## Active design 2: Scaled meandered interdigital notch (`sim/designs/interdigital-notch`)
 
-**Why test:** a compact, strongly coupled alternative that modifies the microstrip's return-current path. It naturally tends toward a broad stopband. It may fail a narrow-notch requirement even if its center can be selected.
+**Why test:** compact series-embedded resonator (adapted from the meandered interdigital notch topology) with a split bottom bridge loaded by a lumped DC-blocking capacitor (`47 pF`) so reverse bias can be applied to a varactor across the top-right gap without shorting DC.
 
-[Zeng and Bai's 2021 dual-slot DGS filter](https://www.jstage.jst.go.jp/article/elex/18/10/18_18.20210154/_article/-char/en) is the most relevant reference: the full paper reports center tuning approximately 2.5–5.5 GHz. Its 1.8–8.0 GHz statement concerns the union of broad rejection-band edges; do not claim a single notch center sweeps that entire span. The paper's three varactors and line-compensation stubs make it more complex than the single-cell seed below.
-
-Use a 40×30 mm coupon with a 40 mm straight 50 Ω top line. In ground directly below x=20 mm, remove two square apertures, one on each side of y=0, connected by a narrow slit across the feed direction. For bank 0 start square side `a=5.0 mm`, slit width in x `s=0.30 mm`, and aperture-edge separation in y `d=2.0 mm`. Aperture centers are `(20, ±(a+d)/2)`; the connector slit spans `x=20±s/2`, `y=−d/2…+d/2`. Thus the dumbbell long axis lies along y, transverse to the top line. Place a small anti-series varactor bridge across the slit in x at y=0: outer terminals contact the two ground banks at x=20±s/2, and the center cathode gets an insulated bias feed. Both outer terminals are at DC ground, while their RF differential is provided by the slot resonance. Keep bias feed metal from shorting the slot.
-
-For banks 1–3 scale `a,d` by **0.69, 0.48, 0.35**, respectively; retain a manufacturable 0.20–0.30 mm slit/device gap and actual pad sizes instead of scaling the diode package. These scale factors follow the ratio of nominal center frequencies and only seed geometry; loaded DGS scaling is not exact. Sweep `a` ±30%, d=0.5–3.0 mm, slit width 0.15–0.50 mm, and Ceff 0.20–0.85 pF. If this produces an overly broad stopband, compare narrower coupling and a two-slot variant; if passband matching is poor, add paired top-line stubs and optimize their dimensions after the unloaded DGS is understood. Main risks: radiation, altered ground reference, broad unwanted rejection, assembly loading underneath the slot, and package capacitance limiting the upper bank. Model the intended enclosure spacing; placing a metal shield immediately under the apertures can invalidate the free-space result.
+* **Substrate:** Isola FR408 (`εr = 3.65`, `tanδ = 0.011`, `h = 0.508 mm`, `W50 = 1.10 mm`).
+* **Scaled geometry (`2.80×`):** `4.41 × 3.57 mm` body, `0.70 mm` end pads, `0.21 mm` finger width and inter-finger/tip gap, `0.30 mm` bottom DC-block gap (`C_block = 47 pF`, `0.15 Ω` ESR).
+* **`openEMS` 3D FDTD result:** Sweeping `C_var = 0.48–0.94 pF` tunes cleanly from **2.81 GHz** through **2.50 GHz** (`0.67 pF`, `26.4 dB` depth at `Rs = 1 Ω`) down to **2.195 GHz** (`32.1–34.6 dB` ideal depth, `6.9–10.8%` −10 dB FBW).
 
 ## Decision and verification gates
 
@@ -97,4 +80,4 @@ Begin with A to verify the control-to-resonance workflow, then compare B for sel
 5. Cascade the switch and launch S-parameters and state the assembled path loss separately. Budget ≥2.2 dB for the pair of PE42542 switches at 3 GHz before adding coupons and launches; use the full frequency-dependent model for other frequencies. RF on/off leakage and isolation also require assembly verification.
 6. On fabricated coupons, use VNA S21/S11 under stepped bias, establish voltage limits, produce monotonic per-bank lookup tables, and load those into the ESP32 scaffold. External blocker frequency/level events drive tuning; the MAX30102 supplies independent optical telemetry. Validate wanted-channel loss at the selected blocker notch, pulsed-power handling, and detector-to-notch settling time in hardware; steady-state S-parameters do not establish pulse response.
 
-Machine-readable seeds are in [initial-parameters.json](../hfss/initial-parameters.json). The geometry and actuator connection still require CAD implementation and calibration. Neither the JSON nor the firmware example constitutes an Ansys simulation result.
+Machine-readable seeds are in [initial-parameters.json](../sim/initial-parameters.json). The geometry and actuator connection still require CAD implementation and calibration. Neither the JSON nor the firmware example constitutes an Ansys HFSS simulation result.

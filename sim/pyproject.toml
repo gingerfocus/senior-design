@@ -1,0 +1,16 @@
+[project]
+name = "sim"
+version = "0.1.0"
+description = "openEMS 3D FDTD and scikit-rf S-parameter evaluation harness for tunable microstrip notch designs"
+authors = [
+    { name = "evan stokdyk", email = "evan.stokdyk@gmail.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "ezdxf>=1.4.5",
+    "matplotlib>=3.11.2",
+    "numpy>=2.4.6",
+    "scikit-rf>=2.3.0",
+    "scipy>=1.17.1",
+    "shapely>=2.2.0",
+]

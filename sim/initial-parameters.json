@@ -1,0 +1,122 @@
+{
+  "status": "active_project_constraints_fr408_59mil_smv220x",
+  "units": {
+    "length": "mm",
+    "frequency": "GHz",
+    "capacitance": "pF",
+    "resistance": "ohm",
+    "inductance": "nH",
+    "voltage": "V"
+  },
+  "stackup": {
+    "material": "Isola FR408",
+    "h_mil": 59.0,
+    "h_mm": 1.4986,
+    "copper_t_mm": 0.035,
+    "er_design": 3.68,
+    "loss_tangent_seed": 0.011,
+    "feed_width_mm": 3.24,
+    "max_board_mm": [
+      100.0,
+      100.0
+    ]
+  },
+  "tuning_target": {
+    "f_min_GHz": 2.2,
+    "f_center_GHz": 2.5,
+    "f_max_GHz": 2.8,
+    "varactor_bias_V_range": [
+      0.0,
+      15.0
+    ]
+  },
+  "varactors": {
+    "series": "Skyworks SMV2201-040LF to SMV2205-040LF",
+    "allowed_bias_V": [
+      0.0,
+      15.0
+    ],
+    "parts": {
+      "SMV2201-040LF": {
+        "V_BR_min_V": 22.0,
+        "C_T_4V_pF": [0.73, 0.98],
+        "C_T_20V_pF": [0.18, 0.33],
+        "C_J0_pF": 2.097,
+        "V_J_V": 2.984,
+        "M": 1.199,
+        "C_P_pF": 0.075,
+        "L_S_nH": 0.45,
+        "R_S_ohm": 5.41,
+        "Q_min_4V_50MHz": 500
+      },
+      "SMV2202-040LF": {
+        "V_BR_min_V": 22.0,
+        "C_T_4V_pF": [1.18, 1.53],
+        "C_T_20V_pF": [0.28, 0.43],
+        "C_J0_pF": 3.159,
+        "V_J_V": 3.944,
+        "M": 1.305,
+        "C_P_pF": 0.075,
+        "L_S_nH": 0.45,
+        "R_S_ohm": 3.0,
+        "Q_min_4V_50MHz": 500
+      },
+      "SMV2203-040LF": {
+        "V_BR_min_V": 22.0,
+        "C_T_4V_pF": [1.63, 2.08],
+        "C_T_20V_pF": [0.37, 0.54],
+        "C_J0_pF": 4.716,
+        "V_J_V": 3.72,
+        "M": 1.31,
+        "C_P_pF": 0.075,
+        "L_S_nH": 0.45,
+        "R_S_ohm": 2.76,
+        "Q_min_4V_50MHz": 400
+      },
+      "SMV2204-040LF": {
+        "V_BR_min_V": 22.0,
+        "C_T_4V_pF": [2.53, 3.18],
+        "C_T_20V_pF": [0.53, 0.78],
+        "C_J0_pF": 7.162,
+        "V_J_V": 4.196,
+        "M": 1.439,
+        "C_P_pF": 0.075,
+        "L_S_nH": 0.45,
+        "R_S_ohm": 2.19,
+        "Q_min_4V_50MHz": 400
+      },
+      "SMV2205-040LF": {
+        "V_BR_min_V": 22.0,
+        "C_T_4V_pF": [4.33, 5.38],
+        "C_T_20V_pF": [0.83, 1.18],
+        "C_J0_pF": 12.427,
+        "V_J_V": 4.077,
+        "M": 1.455,
+        "C_P_pF": 0.075,
+        "L_S_nH": 0.45,
+        "R_S_ohm": 1.21,
+        "Q_min_4V_50MHz": 400
+      }
+    }
+  },
+  "rejected_candidates": {
+    "A": {
+      "name": "capacitively_terminated_shunt_stub",
+      "reason": "Eliminated after openEMS 3D FDTD screening: directly connected shunt stub produces an inherently broadband stopband (33–57% -3 dB FBW vs <=10% narrow-notch target), and Bank 0's 2nd harmonic enters the 2–8 GHz passband at 7.96 GHz."
+    },
+    "C": {
+      "name": "transverse_dumbbell_DGS",
+      "reason": "Eliminated after openEMS 3D FDTD screening: single-cell transverse dumbbell DGS produces a very wide stopband (20–120% -3 dB FBW vs <=10% narrow-notch target) along with ground-plane radiation and enclosure-spacing sensitivity."
+    }
+  },
+  "designs": {
+    "interdigital-notch": {
+      "design_dir": "sim/designs/interdigital-notch",
+      "description": "Scaled meandered interdigital notch with bottom lumped DC-block capacitor and top-right SMV220x varactor on 59-mil FR408"
+    },
+    "split-ring-resonator": {
+      "design_dir": "sim/designs/split-ring-resonator",
+      "description": "Side-coupled varactor-loaded split-ring resonator targeting 2.2–2.8 GHz with SMV220x varactor on 59-mil FR408"
+    }
+  }
+}

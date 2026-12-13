@@ -117,6 +117,13 @@
     "split-ring-resonator": {
       "design_dir": "sim/designs/split-ring-resonator",
       "description": "Side-coupled varactor-loaded split-ring resonator targeting 2.2–2.8 GHz with SMV220x varactor on 59-mil FR408"
+    },
+    "absorptive-pair-notch": {
+      "design_dir": "sim/designs/absorptive-pair-notch",
+      "description": "Jachowski absorptive pair: two tapped shorted-stub resonators (shared ground via + C12 mixed coupling) coupled to a straight 50-ohm line through 0402 caps ~20 mm apart; SMV2201 varactors through 10 pF DC blocks; two bias voltages (V1, V2, 2.0–13.9 V) place a >= 60 dB null anywhere in 2.17–2.83 GHz",
+      "references": ["doi:10.1109/MWSYM.2005.1516645", "doi:10.1109/MWSYM.2009.5165780", "doi:10.1109/MWSYM.2014.6848573"],
+      "key_dimensions_mm": {"xa": 10.0, "y_s0": 6.0, "y_tap": 5.0, "w_r": 3.0, "l_r": 9.0, "g12": 2.0, "w_t": 0.3, "w_b": 2.4, "via": 1.4},
+      "components": {"varactor": "SMV2201-040LF x2", "Cc_pF": 0.6, "Cs_pF": 10.0, "C12_pF": 0.15, "R_bias_ohm": 100000}
     }
   }
 }

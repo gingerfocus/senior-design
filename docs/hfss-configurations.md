@@ -6,6 +6,7 @@ These are parameterized **starting models** screened in `openEMS` 3D FDTD before
 |---|---|---|---|
 | **Split-Ring Resonator** (`sim/designs/split-ring-resonator`) | Side-coupled varactor-loaded split ring (formerly Candidate B) | **Active** | Achieves narrow `0.2–1.7%` FBW; seed rings need ~0.65× scaling and tighter/dual-ring coupling to exceed 20 dB depth |
 | **Interdigital Notch** (`sim/designs/interdigital-notch`) | Scaled meandered interdigital resonator with bottom DC-block cap and top-right varactor (formerly Circuit B) | **Active** | Compact (`4.41 × 3.57 mm` on Isola FR408, `εr = 3.65`); cleanly tunes **2.20–2.81 GHz** (centered at 2.50 GHz) with `C_var = 0.48–0.94 pF` and `26–35 dB` depth |
+| **Absorptive-Pair Notch** (`sim/designs/absorptive-pair-notch`) | Jachowski absorptive pair: two tapped, SMV2201-tuned shorted stubs with shared-via + C12 coupling on a straight 50 Ω line | **Active — best performer** | Two bias voltages give a **≥ 60 dB null anywhere in 2.17–2.83 GHz** in EM/circuit co-sim with standard 0402 parts; trimmed pure full-wave nulls reach 50.5–67.6 dB. Simulated widths: BW₋₃dB 141–195 MHz, BW₋₁₀dB 62–68 MHz, BW₋₂₀dB 18.5–27 MHz. The −3 dB < 50 MHz goal is below the varactor-Q floor (≈ 75–95 MHz); see `docs/absorptive-notch-research.md` |
 | ~~Candidate A~~ | Directly connected capacitively terminated shunt stub | **Removed (does not fit use case)** | `openEMS` 3D FDTD showed `33–57%` −3 dB FBW (far too broadband for narrow-notch filtering) plus Bank 0's 2nd harmonic entering the passband at `7.96 GHz` |
 | ~~Candidate C~~ | Varactor-loaded transverse dumbbell DGS | **Removed (does not fit use case)** | `openEMS` 3D FDTD showed `20–120%` −3 dB FBW (broadband stopband) plus ground-plane radiation and enclosure-spacing sensitivity |
 
@@ -68,6 +69,46 @@ These square sizes are seeds, not calculated resonances. Sweep outer side 0.7–
 * **Substrate:** Isola FR408 (`εr = 3.65`, `tanδ = 0.011`, `h = 0.508 mm`, `W50 = 1.10 mm`).
 * **Scaled geometry (`2.80×`):** `4.41 × 3.57 mm` body, `0.70 mm` end pads, `0.21 mm` finger width and inter-finger/tip gap, `0.30 mm` bottom DC-block gap (`C_block = 47 pF`, `0.15 Ω` ESR).
 * **`openEMS` 3D FDTD result:** Sweeping `C_var = 0.48–0.94 pF` tunes cleanly from **2.81 GHz** through **2.50 GHz** (`0.67 pF`, `26.4 dB` depth at `Rs = 1 Ω`) down to **2.195 GHz** (`32.1–34.6 dB` ideal depth, `6.9–10.8%` −10 dB FBW).
+
+## Active design 3: Absorptive-pair notch (`sim/designs/absorptive-pair-notch`) — best performer
+
+**Why:** a conventional reflective notch cannot reach −60 dB with Qu ≈ 50 varactor resonators. The Jachowski absorptive pair can: the line path cancels the resonator path, so the null depth is unlimited for any Qu and is set only by two bias voltages. Background, references and the width floor are in [absorptive-notch-research.md](absorptive-notch-research.md).
+
+**Layout:**
+- **Board and line:** FR408, 59 mil, board 52.6 × 41.4 mm. A straight 50 Ω line runs along it.
+- **Coupling caps:** two 0402 coupling caps `Cc = 0.6 pF` sit at x = ±10 mm, so the coupling points are ≈ 90° apart. Each feeds a 0.3 mm tab.
+- **Taps:** each tab taps its stub 5 mm above the stub's open end.
+- **Stubs:** two 3 × 9 mm stubs with a 2 mm gap, joined at the top by a 2.4 mm bridge. The bridge carries a shared **1.4 mm ground via**, which provides the magnetic k12.
+- **Gap cap:** `C12 = 0.15 pF` (0402) bridges the open ends.
+- **Varactors:** each open end feeds an **SMV2201-040LF** through a `Cs = 10 pF` DC block.
+- **Bias:** a 100 kΩ resistor to each cathode pad.
+
+**Method:**
+- **Co-simulation:** every chip and varactor becomes a 50 Ω lumped port. A single 9-port openEMS extraction (five runs, using mirror symmetry) is then terminated in Python with the chip model and the Skyworks SPICE model.
+- **Bias solve:** (V1, V2) is solved for a null at each target.
+- **Full-wave check:** every state is re-run as a pure lumped-element full-wave model at EndCriteria 1e-6. The bias is then trimmed from the full-wave results, as the controller would do on hardware: space mapping first, then local Newton and secant steps.
+
+| f_t (GHz) | V1 / V2 co-sim (V) | null co-sim | BW₋₃dB co-sim (MHz) | BW₋₁₀dB (MHz) | BW₋₂₀dB (MHz) | trimmed full-wave V1 / V2 (V) | pure full-wave null (offset from f_t) |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2.20 | 2.31 / 2.67 | > 290 dB | 195 | 66 | 20.0 | 2.442 / 2.613 | **58.8 dB** at +0.2 MHz (BW₋₃dB 194 MHz) |
+| 2.35 | 3.64 / 4.15 | > 290 dB | 174 | 62 | 18.5 | 3.791 / 4.117 | **50.5 dB** at +0.7 MHz (BW₋₃dB 174 MHz) |
+| 2.50 | 5.26 / 6.01 | > 290 dB | 161 | 62 | 19.5 | 5.411 / 6.020 | **62.9 dB** at +1.8 MHz (BW₋₃dB 163 MHz) |
+| 2.65 | 7.35 / 8.57 | > 290 dB | 150 | 65 | 22.0 | 7.561 / 8.627 | **59.2 dB** at +1.4 MHz (BW₋₃dB 155 MHz) |
+| 2.80 | 10.39 / 12.43 | > 290 dB | 141 | 68 | 27.0 | 10.599 / 12.539 | **67.6 dB** at +0.6 MHz (BW₋₃dB 149 MHz) |
+
+- **Full-wave depth:** the trim loop ran two space-mapping passes, Newton steps, and a full-wave-only secant fit, about 6–9 runs per target.
+  - The pure lumped-element full-wave nulls reach **58.8 / 50.5 / 62.9 / 59.2 / 67.6 dB** within 0.2–1.8 MHz of the target.
+  - The co-sim voltages alone give only ~25 dB, because the full-wave null sits ~5 MHz low.
+  - Below about −50 dB the full-wave S21 stops responding smoothly to bias. This is the FDTD truncation floor (EndCriteria 1e-6 ≈ −60 dB residual energy), so the last few dB at 2.35/2.65 GHz could not be trimmed reliably in openEMS.
+  - Confirm ≥ 60 dB at every state with HFSS (adaptive mesh, interpolating sweep) or on hardware with the two-voltage trim. The trim needed is only ≈ 0.1–0.2 V away from the co-sim voltages.
+- **Passband:** ≤ 0.86 dB loss and S11 ≤ −13 dB over 1.7–3.5 GHz, outside ±250 MHz of the notch.
+- **Spurious response:** the only one is a −2 to −4 dB parasitic tab resonance at 1.50–1.55 GHz. This is why `evaluate.py` reports a 2.2–3.7 dB worst "passband IL" over its 1.5–3.5 GHz window.
+- **Tolerance:**
+  - The null survives Cc ± 10 %, Cs ± 5 % and C12 = 0.13–0.16 pF at 2.17, 2.2, 2.35, 2.5, 2.65, 2.8 and 2.83 GHz.
+  - All of those cases stay within 2.0–13.9 V bias.
+  - Use a tight-tolerance (±0.02–0.05 pF) part for C12.
+- **Width:** the −3 dB width (141–195 MHz) is about 1.6–2× the 2f0/Qu floor. It does **not** meet a < 50 MHz −3 dB goal, and no SMV220x/FR408 design can. The −20 dB width (18.5–27 MHz) does.
+- **Narrower variants:** BW₋₃dB 70–120 MHz is possible, but only with a stronger tab-mode spur (3–15 dB passband dips). The cleaner SMV2202 variant (Cs ≈ 1.24 pF) holds BW₋₃dB to 142–168 MHz with ≤ 1.3 dB loss, but standard parts only cover 2.35–2.65 GHz with it. Both are recorded in `sim/out/absorptive-pair-notch/explore.jsonl`.
 
 ## Decision and verification gates
 

@@ -12,6 +12,7 @@ This repository contains pre-HFSS full-wave EM simulations (`openEMS` 3D FDTD), 
   - `sim/designs/<design-name>/` — One self-contained folder per RF topology:
     - `sim/designs/split-ring-resonator/simulate.py` — Side-coupled varactor-loaded split-ring resonator (formerly Candidate B).
     - `sim/designs/interdigital-notch/simulate.py` — Scaled meandered interdigital notch with bottom lumped DC-block capacitor and top-right varactor on Isola FR408 (formerly Circuit B).
+    - `sim/designs/absorptive-pair-notch/simulate.py` — **Best-performing design.** Jachowski absorptive pair (two tapped, varactor-tuned shorted stubs with mixed shared-via + C12 coupling on a straight 50 Ω line). SMV2201 varactors; two bias voltages give a ≥ 60 dB co-sim null anywhere in 2.17–2.83 GHz (trimmed pure full-wave: 50.5–67.6 dB; BW₋₃dB 141–195 MHz, BW₋₂₀dB 18–27 MHz). Uses 9-port EM extraction + circuit co-sim, then pure full-wave verification with space-mapped bias correction. `explore.py` is the EM-in-the-loop geometry sweep. Background and width limits: `docs/absorptive-notch-research.md`.
   - `sim/out/<design-name>/` — Generated outputs (gitignored): Touchstone `.s2p` files, `summary.json`, and diagnostic `.png` plots.
 - `docs/` — Design notes, literature review, bias/crosstalk plans, and `docs/hfss-configurations.md`.
 - `firmware/` — PlatformIO ESP32 controller scaffold and unit tests.
@@ -33,7 +34,17 @@ PATH="$HOME/opt/openEMS/bin:$PATH" uv run python designs/interdigital-notch/simu
 
 # Run the side-coupled split-ring resonator (all 4 banks × 3 varactor states)
 PATH="$HOME/opt/openEMS/bin:$PATH" uv run python designs/split-ring-resonator/simulate.py
+
+# Absorptive-pair notch: 9-port EM extraction (cached), co-sim tuning table at 5 targets,
+# pure full-wave verification of every state, then --refine N full-wave bias corrections
+# (~1 h on 8 cores; run heavy jobs on a Boat sandbox VM, not the laptop)
+PATH="$HOME/opt/openEMS/bin:$PATH" uv run python designs/absorptive-pair-notch/simulate.py \
+  --threads 1 --workers 5 --verify --refine 5
+# re-optimize chip capacitors on the EM data (snaps to standard 0402 values):
+#   ... simulate.py --optimize-chips
 ```
+
+openEMS is built from source (`~/opt/src/openEMS-Project` → `~/opt/openEMS`) against conda-forge dependencies in the micromamba env `~/opt/mamba/envs/oems`. The `csxcad`/`openems` Python packages are installed into `sim/.venv` from that source tree. If `uv sync` removes them, reinstall with `uv pip install --no-build-isolation ~/opt/src/openEMS-Project/{CSXCAD,openEMS}/python` (set `CXXFLAGS`/`LDFLAGS` to both prefixes). The host CPU guard kills jobs above ~90% total CPU, so keep FDTD at ≤ 6 cores (`--threads 3 --workers 2`).
 
 ### Evaluating Any `.s2p` File
 
@@ -57,6 +68,8 @@ uv run python evaluate.py out/interdigital-notch/s2p/fr408_s2.80_cb47_cv0.67.s2p
 - **Avoid DC energy in Gaussian excitation:** Use `SetGaussExcite(f_center, f_bw)` with `f_center > f_bw` (e.g., `f_center = 5.5e9, f_bw = 4.5e9` for 1–10 GHz, or `3.25e9, 2.75e9` for 0.5–6 GHz).
 - **Series lumped RLC elements:** In `CSXCAD`, `LEtype=0` (default) is **parallel** RLC. Always pass `LEtype=1` for series varactor models (`Rs + C_var`) or series capacitor ESR (`R=0.15, C=47e-12, LEtype=1`), with `caps=True` and exact mesh lines on the lumped box edges.
 - **High-Q narrow notches:** Use `EndCriteria=1e-5` (not `1e-4`) and sufficient `NrTS` (e.g., `150000`) for weakly coupled resonators like SRRs so FDTD doesn't terminate prematurely on an energy zero-crossing.
+- **Deep (≥ 60 dB) nulls: use EM/circuit co-simulation.** Replace every chip component and varactor with a 50 Ω `AddLumpedPort` in the same gap box, extract the N-port once, then terminate the ports in Python. Keep the layout and x-mesh exactly mirror-symmetric so mirrored excitations come for free. A port that sits on the symmetry axis flips sign under the mirror. A −60 dB null is only ~100 kHz wide, so solve the bias voltages on the EM data and confirm with a pure lumped-element full-wave run at `EndCriteria=1e-6`. Port-vs-lumped-element mesh differences shift the full-wave null ~5 MHz (only ~25 dB at the co-sim voltages), so correct the bias by space mapping: fit the co-sim bias V′ that reproduces the full-wave S21, then rerun at V_target + (V_used − V′) on a 10 kHz grid near the target. Below ≈ −50 dB the FDTD truncation floor (EndCriteria 1e-6) makes S21 vs bias noisy, so Newton/secant trimming stalls at 50–68 dB; `simulate.py` reports the deepest cached null within ±5 MHz.
+- **Narrow-notch width is set by resonator Qu, not topology:** for any first-order absorptive notch, BW₋₃dB ≳ 2·f0/Qu. SMV220x + FR408 resonators reach Qu ≈ 25–60 over 2.2–2.8 GHz. Use tapped (not open-end) line coupling to keep Qe ≈ Qu across the tuning range. Keep tap feed lines short: a long thin tab (~15 mm of 0.3 mm line) resonates with Cc and puts a tunable spurious dip 0.6–0.9 GHz below the notch.
 - **Substrate loss:** Convert `tanδ` to dielectric conductivity at the band center via `kappa = 2 * pi * f_ref * EPS0 * er * tand`. Use `PEC` sheets for initial topology screening to avoid conducting-sheet ADE instability inside PML regions.
 
 ## Rejected Topologies (Do Not Re-Propose)

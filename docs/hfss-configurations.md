@@ -6,7 +6,8 @@ These are parameterized **starting models** screened in `openEMS` 3D FDTD before
 |---|---|---|---|
 | **Split-Ring Resonator** (`sim/designs/split-ring-resonator`) | Side-coupled varactor-loaded split ring (formerly Candidate B) | **Active** | Achieves narrow `0.2–1.7%` FBW; seed rings need ~0.65× scaling and tighter/dual-ring coupling to exceed 20 dB depth |
 | **Interdigital Notch** (`sim/designs/interdigital-notch`) | Scaled meandered interdigital resonator with bottom DC-block cap and top-right varactor (formerly Circuit B) | **Active** | Compact (`4.41 × 3.57 mm` on Isola FR408, `εr = 3.65`); cleanly tunes **2.20–2.81 GHz** (centered at 2.50 GHz) with `C_var = 0.48–0.94 pF` and `26–35 dB` depth |
-| **Absorptive-Pair Notch** (`sim/designs/absorptive-pair-notch`) | Jachowski absorptive pair: two tapped, SMV2201-tuned shorted stubs with shared-via + C12 coupling on a straight 50 Ω line | **Active — best performer** | Two bias voltages give a **≥ 60 dB null anywhere in 2.17–2.83 GHz** in EM/circuit co-sim with standard 0402 parts; trimmed pure full-wave nulls reach 50.5–67.6 dB. Simulated widths: BW₋₃dB 141–195 MHz, BW₋₁₀dB 62–68 MHz, BW₋₂₀dB 18.5–27 MHz. The −3 dB < 50 MHz goal is below the varactor-Q floor (≈ 75–95 MHz); see `docs/absorptive-notch-research.md` |
+| **Absorptive-Pair Notch** (`sim/designs/absorptive-pair-notch`) | Jachowski absorptive pair: two tapped, SMV2201-tuned shorted stubs with shared-via + C12 coupling on a straight 50 Ω line | **Active** (previous best) | Two bias voltages give a **≥ 60 dB null anywhere in 2.17–2.83 GHz** in EM/circuit co-sim with standard 0402 parts; trimmed pure full-wave nulls reach 50.5–67.6 dB. Simulated widths: BW₋₃dB 141–195 MHz, BW₋₁₀dB 62–68 MHz, BW₋₂₀dB 18.5–27 MHz. The −3 dB < 50 MHz goal is below the varactor-Q floor (≈ 75–95 MHz); see `docs/absorptive-notch-research.md` |
+| **Hybrid-Tuned Notch** (`sim/designs/hybrid-tuned-notch`) | Absorptive pair with PIN-switched coarse and SMV2202 fine tuning, coupled to an unbroken 50 Ω line by an edge gap and a 12 nH inductor; one or two stages | **Active — best performer** | Full-wave with copper loss, 2.2–2.8 GHz. One stage: 58.5–68.5 dB null, BW₋₃dB 94–145 MHz. Two stages: ≥ 45 dB over 10 MHz, BW₋₄₀dB 12–20 MHz. Passband loss ≤ 0.9 dB over 1.5–3.5 GHz, no 1.5 GHz spur. Needs PIN bias current; see `docs/hybrid-tuned-notch.md` |
 | ~~Candidate A~~ | Directly connected capacitively terminated shunt stub | **Removed (does not fit use case)** | `openEMS` 3D FDTD showed `33–57%` −3 dB FBW (far too broadband for narrow-notch filtering) plus Bank 0's 2nd harmonic entering the passband at `7.96 GHz` |
 | ~~Candidate C~~ | Varactor-loaded transverse dumbbell DGS | **Removed (does not fit use case)** | `openEMS` 3D FDTD showed `20–120%` −3 dB FBW (broadband stopband) plus ground-plane radiation and enclosure-spacing sensitivity |
 
@@ -70,7 +71,7 @@ These square sizes are seeds, not calculated resonances. Sweep outer side 0.7–
 * **Scaled geometry (`2.80×`):** `4.41 × 3.57 mm` body, `0.70 mm` end pads, `0.21 mm` finger width and inter-finger/tip gap, `0.30 mm` bottom DC-block gap (`C_block = 47 pF`, `0.15 Ω` ESR).
 * **`openEMS` 3D FDTD result:** Sweeping `C_var = 0.48–0.94 pF` tunes cleanly from **2.81 GHz** through **2.50 GHz** (`0.67 pF`, `26.4 dB` depth at `Rs = 1 Ω`) down to **2.195 GHz** (`32.1–34.6 dB` ideal depth, `6.9–10.8%` −10 dB FBW).
 
-## Active design 3: Absorptive-pair notch (`sim/designs/absorptive-pair-notch`) — best performer
+## Active design 3: Absorptive-pair notch (`sim/designs/absorptive-pair-notch`)
 
 **Why:** a conventional reflective notch cannot reach −60 dB with Qu ≈ 50 varactor resonators. The Jachowski absorptive pair can: the line path cancels the resonator path, so the null depth is unlimited for any Qu and is set only by two bias voltages. Background, references and the width floor are in [absorptive-notch-research.md](absorptive-notch-research.md).
 
@@ -109,6 +110,28 @@ These square sizes are seeds, not calculated resonances. Sweep outer side 0.7–
   - Use a tight-tolerance (±0.02–0.05 pF) part for C12.
 - **Width:** the −3 dB width (141–195 MHz) is about 1.6–2× the 2f0/Qu floor. It does **not** meet a < 50 MHz −3 dB goal, and no SMV220x/FR408 design can. The −20 dB width (18.5–27 MHz) does.
 - **Narrower variants:** BW₋₃dB 70–120 MHz is possible, but only with a stronger tab-mode spur (3–15 dB passband dips). The cleaner SMV2202 variant (Cs ≈ 1.24 pF) holds BW₋₃dB to 142–168 MHz with ≤ 1.3 dB loss, but standard parts only cover 2.35–2.65 GHz with it. Both are recorded in `sim/out/absorptive-pair-notch/explore.jsonl`.
+
+## Active design 4: Hybrid-tuned absorptive notch (`sim/designs/hybrid-tuned-notch`) — best performer
+
+**Why:** the width of an absorptive notch cannot go below 2·f0/Qu, and a varactor that has to tune the whole band sets Qu. Here two PIN-switched capacitors do the coarse tuning, so the varactor stores less energy. A chip inductor and an edge gap replace the tap lines, which removes the 1.5 GHz spur. Literature review, parts, bias tables and limits are in [hybrid-tuned-notch.md](hybrid-tuned-notch.md).
+
+**Layout (per stage, board 55.2 × 17.1 mm; two stages 95.2 × 17.1 mm, 40 mm apart):**
+- **Stubs:** two mirror-image shorted stubs, 6.3 × 1.5 mm, with 2.1 × 1.0 mm legs, 0.4 mm from a straight 50 Ω line.
+- **Line coupling:** the 0.4 mm gap plus one 12 nH 0402 inductor from line to stub.
+- **Tuning:** 0.5 pF and 0.25 pF, each behind an SMP1340-040LF PIN diode, and an SMV2202-040LF behind 1.3 pF.
+- **Resonator coupling:** printed fingers with a 0.4 mm gap.
+
+| | One stage, full-wave | Two stages, full-wave, 10 MHz channel |
+|---|---|---|
+| Rejection | 58.5–68.5 dB at the target | 45.2–56.8 dB at the worst point of the channel |
+| BW₋₃dB | 94–145 MHz (≤ 5.2 %) | 149–222 MHz (≤ 8.1 %) |
+| BW₋₄₀dB | 1.0–1.7 MHz | 12–20 MHz |
+| Worst loss / return loss, 1.5–3.5 GHz | 0.66 dB / 14.4 dB | 0.87 dB / 15.5 dB |
+| Gates | all pass at 7 of 7 targets | all pass at 7 of 7 targets |
+
+- These figures include copper loss; the design 3 figures above do not. With the same losses, design 3 gives BW₋₃dB 147–195 MHz and 3.6–4.3 dB worst loss.
+- **Needs:** +10 mA per ON diode (up to 40 mA per stage), −10 V for OFF, and tight 0.5 and 0.25 pF capacitors (±0.02 pF).
+- **Open:** no HFSS package yet (`export_hfss.py` does not cover this design), and nothing is measured.
 
 ## Decision and verification gates
 

@@ -142,6 +142,19 @@ VARACTORS: dict[str, VaractorSpec] = {
 }
 
 
+# Typical total capacitance C_T (pF) against reverse voltage: Table 3 of the same datasheet (201953B, 11 May 2026).
+# The SPICE model above runs up to 30 % high over 8-15 V (SMV2202 at 12 V: 0.59 pF against 0.45 pF here), so a real part
+# needs less voltage than a model-based bias table says at the top of the band.
+CT_TABLE_V = (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 16, 18, 20)
+CT_TABLE_PF: dict[str, tuple[float, ...]] = {
+    "SMV2201-040LF": (2.10, 1.44, 1.15, 0.95, 0.80, 0.67, 0.55, 0.46, 0.40, 0.36, 0.33, 0.29, 0.27, 0.25, 0.24, 0.23),
+    "SMV2202-040LF": (3.14, 2.20, 1.79, 1.54, 1.34, 1.18, 1.04, 0.90, 0.76, 0.64, 0.55, 0.45, 0.39, 0.36, 0.33, 0.31),
+    "SMV2203-040LF": (4.71, 3.24, 2.60, 2.20, 1.89, 1.63, 1.39, 1.16, 0.97, 0.84, 0.74, 0.62, 0.55, 0.50, 0.47, 0.44),
+    "SMV2204-040LF": (7.17, 4.92, 3.95, 3.33, 2.86, 2.46, 2.09, 1.73, 1.43, 1.21, 1.06, 0.88, 0.77, 0.70, 0.65, 0.61),
+    "SMV2205-040LF": (12.40, 8.49, 6.77, 5.67, 4.84, 4.13, 3.46, 2.84, 2.35, 2.01, 1.77, 1.47, 1.29, 1.17, 1.08, 1.02),
+}
+
+
 def check_bias_voltage(v_bias: float) -> None:
     if not (VARACTOR_V_MIN <= v_bias <= VARACTOR_V_MAX):
         raise ValueError(

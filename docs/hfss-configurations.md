@@ -8,6 +8,7 @@ These are parameterized **starting models** screened in `openEMS` 3D FDTD before
 | **Interdigital Notch** (`sim/designs/interdigital-notch`) | Scaled meandered interdigital resonator with bottom DC-block cap and top-right varactor (formerly Circuit B) | **Active** | Compact (`4.41 × 3.57 mm` on Isola FR408, `εr = 3.65`); cleanly tunes **2.20–2.81 GHz** (centered at 2.50 GHz) with `C_var = 0.48–0.94 pF` and `26–35 dB` depth |
 | **Absorptive-Pair Notch** (`sim/designs/absorptive-pair-notch`) | Jachowski absorptive pair: two tapped, SMV2201-tuned shorted stubs with shared-via + C12 coupling on a straight 50 Ω line | **Active** (previous best) | Two bias voltages give a **≥ 60 dB null anywhere in 2.17–2.83 GHz** in EM/circuit co-sim with standard 0402 parts; trimmed pure full-wave nulls reach 50.5–67.6 dB. Simulated widths: BW₋₃dB 141–195 MHz, BW₋₁₀dB 62–68 MHz, BW₋₂₀dB 18.5–27 MHz. The −3 dB < 50 MHz goal is below the varactor-Q floor (≈ 75–95 MHz); see `docs/absorptive-notch-research.md` |
 | **Hybrid-Tuned Notch** (`sim/designs/hybrid-tuned-notch`) | Absorptive pair with PIN-switched coarse and SMV2202 fine tuning, coupled to an unbroken 50 Ω line by an edge gap and a 12 nH inductor; one or two stages | **Active — best performer** | Full-wave with copper loss, 2.2–2.8 GHz. One stage: 58.5–68.5 dB null, BW₋₃dB 94–145 MHz. Two stages: ≥ 45 dB over 10 MHz, BW₋₄₀dB 12–20 MHz. Passband loss ≤ 0.9 dB over 1.5–3.5 GHz, no 1.5 GHz spur. Needs PIN bias current; see `docs/hybrid-tuned-notch.md` |
+| **Six-Part Notch** (`sim/designs/six-part-notch`) | Absorptive pair with only six parts: each resonator is ground via – printed bent stub – SMV2202 – floating island – 1.1 pF – ground; island edge-coupled to the line, printed T-head C12, 100 kΩ bias resistors | **Active — fewest parts** | Co-sim on the 360 µm mesh with loss: BW₋₃dB 156–179 MHz, worst passband loss 0.69–0.85 dB, return loss ≈ 10 dB; pure full-wave null ≥ 65 dB at 2.2–2.7 GHz; reach 2.20–2.79 GHz with datasheet-typical C(V) (2.20–2.62 GHz with the SPICE fit) inside 1–14.5 V. See `docs/six-part-notch.md` |
 | ~~Candidate A~~ | Directly connected capacitively terminated shunt stub | **Removed (does not fit use case)** | `openEMS` 3D FDTD showed `33–57%` −3 dB FBW (far too broadband for narrow-notch filtering) plus Bank 0's 2nd harmonic entering the passband at `7.96 GHz` |
 | ~~Candidate C~~ | Varactor-loaded transverse dumbbell DGS | **Removed (does not fit use case)** | `openEMS` 3D FDTD showed `20–120%` −3 dB FBW (broadband stopband) plus ground-plane radiation and enclosure-spacing sensitivity |
 
@@ -132,6 +133,17 @@ These square sizes are seeds, not calculated resonances. Sweep outer side 0.7–
 - These figures include copper loss; the design 3 figures above do not. With the same losses, design 3 gives BW₋₃dB 147–195 MHz and 3.6–4.3 dB worst loss.
 - **Needs:** +10 mA per ON diode (up to 40 mA per stage), −10 V for OFF, and tight 0.5 and 0.25 pF capacitors (±0.02 pF).
 - **Open:** no HFSS package yet (`export_hfss.py` does not cover this design), and nothing is measured.
+
+## Active design 5: Six-part absorptive notch (`sim/designs/six-part-notch`) — fewest parts
+
+**Why:** the other absorptive designs need 9–20 parts. Here the line couples to a floating island instead of the stub, one 1.1 pF capacitor per resonator is DC block, RF return and loss dilution at once, and the resonator-to-resonator coupling is printed, so the whole board has two varactors, two capacitors and two bias resistors. Review, layout, results and limits are in [six-part-notch.md](six-part-notch.md).
+
+**Layout (copper 28.0 × 9.2 mm; simulated board 61.0 × 17.6 mm):** islands 12.5 × 0.7 mm, 0.35 mm from the line; bent grounded stubs (1.1 × 3.2 mm plus a 1.4 × 3.1 mm arm); centre fingers with 4.4 mm T-heads, 0.4 mm apart; through line narrowed to 1.84 mm beside the islands.
+
+- Same loss model as design 4, so the widths compare directly: 156–179 MHz against 94–145 MHz (hybrid) and 147–195 MHz (old pair, with loss).
+- **Full-wave (360 µm mesh, datasheet C(V), two bias corrections):** 65 dB or deeper at 2.2, 2.3, 2.4, 2.5, 2.6 and 2.7 GHz. Over 1.5–3.5 GHz all gates pass at 2.2–2.5 GHz; at 2.6 and 2.7 GHz the worse port has 9.99 and 9.94 dB return loss. A fixed 17 dB stopband at 4.1 GHz fails the gates over the 2–8 GHz window that `evaluate.py` uses by default. On the 250 µm mesh the co-sim passes every gate at all six targets.
+- **Fabrication corners (etch ±0.05 mm, εr ±0.1, thickness ±5 %):** no tuning holes, but the bottom of the range moves between 2.12 and 2.24 GHz and worst return loss between 7.3 and 11.0 dB.
+- **Open:** no margin at 2.20 GHz; return loss sits on the 10 dB gate on the 360 µm mesh; the top of the reach depends on which varactor C(V) is right above 10 V; no HFSS package and nothing measured.
 
 ## Decision and verification gates
 
